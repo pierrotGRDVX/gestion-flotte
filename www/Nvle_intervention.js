@@ -315,6 +315,59 @@ function champDateAffiche(){
     return document.getElementById("ipt_date") || document.getElementById("txa_date");
 }
 
+//enregistre un controle technique : immatriculation, date, resultat (radio) et observation
+function enregistrerControleTechnique(){
+    console.info("Fonction enregistrement controle technique")
+    const slt_immatriculation = document.getElementById("slt_immatriculation");
+    const champDate = document.getElementById("ipt_date") || document.getElementById("txa_date");
+    const val_immat = slt_immatriculation.value;
+    const val_date = champDate?.value || "";
+    const radioCoche = document.querySelector('input[name="rdl_resultat_ct"]:checked');
+    const champObs = document.getElementById("txa_observation_ct");
+    const val_observation = champObs?.value || "";
+
+    //validation : immatriculation, date et resultat obligatoires
+    coloreChamp(slt_immatriculation, val_immat === "" || val_immat === "--Sélectionner--");
+    coloreChamp(champDate, val_date.trim() === "");
+    if (val_immat === "" || val_immat === "--Sélectionner--" || val_date.trim() === "") {
+        alert("Remplir l'immatriculation et la date (champs en rouge)");
+        return false;
+    }
+    if (!radioCoche) {
+        alert("Choisir le résultat du contrôle (Accepté / Reporté / Refusé)");
+        return false;
+    }
+
+    //convertit la date JJ/MM/AAAA en AAAA-MM-JJ pour la base de donnees
+    const dateBDD = val_date.split("/").reverse().join("-");
+    const donneesCT = {
+        immat: val_immat,
+        date_ct: dateBDD,
+        resultat_ct: radioCoche.value,
+        observation_ct: val_observation !== "" ? val_observation : null
+    };
+    fetch("/nouvelle/controle-technique", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(donneesCT),
+    })
+        .then(response => {
+            if (!response.ok) throw new Error("Erreur serveur: " + response.status);
+            return response.json();
+        })
+        .then(data => {
+            console.info("contrôle technique enregistré", data);
+            alert("Contrôle technique enregistré");
+        })
+        .catch(error => {
+            console.error("Erreur lors de l'enregistrement:", error);
+            alert("Erreur lors de l'enregistrement du contrôle technique");
+        });
+    return donneesCT;
+}
+
 //Controle si les cases affichees sont bien remplies, si le kilometrage saisi
 //est superieur au precedent kilometrage, puis envoie l'intervention au serveur
 function ControleRemplissage(){
