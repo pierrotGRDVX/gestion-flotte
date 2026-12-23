@@ -137,6 +137,7 @@ CREATE TABLE intervention (
     kilometrage     NUMERIC,
     id_type_inter   INTEGER,
     observation     VARCHAR(256),
+    intitule        VARCHAR(256),
     FOREIGN KEY (immat) REFERENCES vehicule(immat),
     FOREIGN KEY (id_type_inter) REFERENCES type_intervention(id_type_inter)
 );
