@@ -1,5 +1,6 @@
 let vehicules = [];
 let immatriculation = [];
+let choixDepense = ""; // type d'intervention choisi via les 5 boutons
 
 //fonction chargeant la liste des vehicules en .json
 //déclenchement dès le chargement de la page
@@ -20,28 +21,28 @@ document.addEventListener('DOMContentLoaded', () => {
     //lecture du bouton enregistrer
     btn_enregitrer.addEventListener('click',async function(){
         console.info("click");
-        const choix = document.getElementById('slt_depense')?.value || "";
+        const choix = choixDepense;
         if (choix === "Contrôle technique") {
             enregistrerControleTechnique();
         } else {
             ControleRemplissage();
         }
     });
-    //Lecture de la selection de la depense
-    const slt_depense = document.getElementById('slt_depense')
-    slt_depense.addEventListener('change',async function() {
-            const choix = this.value;
-        console.info("depense choisie:");
-        console.info(choix);
-        // Vérifie si la valeur sélectionnée n'est pas l'option par défaut
-        if (choix === "Plein") {
-            ChoixPlein()};
-        if (choix === "Nettoyage" || choix === "Réparation") {
-            ChoixNettoyage()};
-        if (choix === "Contrôle technique") {
-            ChoixCT()};
-        if (choix === "Parking/Gardienage") {
-            ChoixParking()};
+    //Lecture des 5 boutons de selection de la depense
+    document.querySelectorAll('#box_boutons_depense button[data-depense]').forEach(function(bouton){
+        bouton.addEventListener('click', function(){
+            const choix = this.dataset.depense;
+            console.info("depense choisie:", choix);
+            choixDepense = choix;
+            if (choix === "Plein") {
+                ChoixPlein()};
+            if (choix === "Nettoyage" || choix === "Réparation") {
+                ChoixNettoyage()};
+            if (choix === "Contrôle technique") {
+                ChoixCT()};
+            if (choix === "Parking/Gardienage") {
+                ChoixParking()};
+        });
     });
 
     //Lecture de la selection de la valeur immatriculation
@@ -104,6 +105,20 @@ function MAJSelectionImmat(){
     });
     };
 
+//ajoute le bouton retour/annuler dans l'encadre de detail :
+//il vide la box et remet le choix de depense a zero (retour aux 5 boutons)
+function ajouterBoutonRetour(contenu){
+    const boutonRetour = document.createElement("button");
+    boutonRetour.className = "button is-warning is-light";
+    boutonRetour.id = "btn_retour_depense";
+    boutonRetour.textContent = "Retour / Annuler";
+    boutonRetour.addEventListener("click", function(){
+        choixDepense = "";
+        contenu.innerHTML = "";
+    });
+    contenu.appendChild(boutonRetour);
+}
+
 //affichage du choix plein
 function ChoixPlein(){
     console.info("MEF avec Plein")
@@ -160,6 +175,7 @@ function ChoixPlein(){
                     </div>
     `;
     contenu.appendChild(conteneurHTML);
+    ajouterBoutonRetour(contenu);
 }
 
 function MAJinformationsVhl(valeur){
@@ -216,6 +232,7 @@ function ChoixNettoyage(){
                     </div>      
     `;
     contenu.appendChild(conteneurHTML);
+    ajouterBoutonRetour(contenu);
     initChampDate("txa_date");
     //calcul auto du 3e champ quand 2 des 3 sont remplis (volume * prix/L = prix)
     const champVolume = document.getElementById("txa_volume");
@@ -297,6 +314,7 @@ function ChoixCT(){
                     </div>
     `;
     contenu.appendChild(conteneurHTML);
+    ajouterBoutonRetour(contenu);
     initChampDate("ipt_date");
 };
 
@@ -332,6 +350,7 @@ function ChoixParking(){
                     </div>      
     `;
     contenu.appendChild(conteneurHTML);
+    ajouterBoutonRetour(contenu);
     initChampDate("ipt_date");
     };
 
@@ -404,7 +423,7 @@ function enregistrerControleTechnique(){
 function ControleRemplissage(){
     console.info("Fonction controle cases vides")
     const slt_immatriculation = document.getElementById("slt_immatriculation");
-    const choix = document.getElementById("slt_depense")?.value || "";
+    const choix = choixDepense;
     const champDate = champDateAffiche();
     const val_immat = slt_immatriculation.value;
     const val_date = champDate?.value || "";
