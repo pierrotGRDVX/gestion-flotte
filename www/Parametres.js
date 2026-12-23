@@ -11,6 +11,17 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById("tag_base_title").textContent = "Paramètres";
     document.getElementById("tag_base_subtitle").textContent = "Administration de la plateforme";
 
+    document.querySelectorAll('#tag_onglets_parametres li[data-tab]').forEach((onglet) => {
+        onglet.addEventListener('click', (event) => {
+            event.preventDefault();
+            changerOngletParametres(onglet);
+        });
+    });
+
+    document.getElementById('ipt_logo_entreprise').addEventListener('change', (event) => {
+        afficherLogoEntreprise(event.target.files[0]);
+    });
+
     //lecture du bouton remise a zero de la base de donnees
     document.getElementById("btn_reset").addEventListener('click', async () => {
         if (!confirm("Attention : toutes les données vont être effacées. Continuer ?")) return;
@@ -88,6 +99,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // 3. GESTION DES INTERVENTIONS UTILISATEUR
+
+function changerOngletParametres(ongletSelectionne) {
+    document.querySelectorAll('#tag_onglets_parametres li[data-tab]').forEach((onglet) => {
+        const estActif = onglet === ongletSelectionne;
+        onglet.classList.toggle('is-active', estActif);
+        onglet.querySelector('a').setAttribute('aria-selected', String(estActif));
+    });
+
+    document.querySelectorAll('#tag_contenu_parametres > .tab-content').forEach((contenu) => {
+        contenu.style.display = contenu.id === ongletSelectionne.dataset.tab ? 'block' : 'none';
+    });
+}
+
+function afficherLogoEntreprise(fichier) {
+    const conteneurApercu = document.getElementById('tag_conteneur_apercu_logo');
+    const apercu = document.getElementById('tag_apercu_logo_entreprise');
+    const nomFichier = document.getElementById('tag_nom_fichier_logo');
+
+    if (!fichier) {
+        conteneurApercu.hidden = true;
+        apercu.removeAttribute('src');
+        nomFichier.textContent = 'Aucun fichier sélectionné';
+        return;
+    }
+
+    const lecteur = new FileReader();
+    lecteur.onload = () => {
+        apercu.src = lecteur.result;
+        conteneurApercu.hidden = false;
+    };
+    lecteur.readAsDataURL(fichier);
+    nomFichier.textContent = fichier.name;
+}
 
 // 4. CONTRÔLE DES DONNÉES UTILISATEUR
 
