@@ -108,7 +108,7 @@
             <div class="field">
                 <div class="file has-name is-fullwidth">
                     <label class="file-label">
-                        <input class="file-input" type="file" id="ipt_logo_entreprise" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+                        <input class="file-input" type="file" id="ipt_logo_entreprise" accept="image/png,image/jpeg,image/webp">
                         <span class="file-cta">
                             <span class="file-icon"><i class="fa-solid fa-upload"></i></span>
                             <span class="file-label">Choisir une image</span>
@@ -116,7 +116,13 @@
                         <span class="file-name" id="tag_nom_fichier_logo">Aucun fichier sélectionné</span>
                     </label>
                 </div>
-                <p class="help">Formats acceptés : PNG, JPEG, SVG ou WebP.</p>
+            </div>
+            <div class="field">
+                <button class="button is-primary" id="btn_televerser_logo" type="button">
+                    <span class="icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                    <span>Téléverser dans le système</span>
+                </button>
+                <p class="help">Taille maximale : 2 Mo. Formats acceptés : PNG, JPEG ou WebP.</p>
             </div>
             <div class="image mt-4" id="tag_conteneur_apercu_logo" hidden>
                 <img id="tag_apercu_logo_entreprise" alt="Aperçu du logo de l'entreprise">
