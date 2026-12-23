@@ -230,6 +230,12 @@ function ChoixNettoyage(){
                             </div>
                         </div>
                     </div>      
+                    <div class="field">
+                        <div class="label">Intitulé:</div>
+                        <div class="control">
+                            <input class="textarea has-fixed-size" id="txa_intitule" rows="1" placeholder="Intitulé de l'intervention"/>
+                        </div>
+                    </div>      
     `;
     contenu.appendChild(conteneurHTML);
     ajouterBoutonRetour(contenu);
@@ -348,6 +354,12 @@ function ChoixParking(){
                             </div>
                         </div>
                     </div>      
+                    <div class="field">
+                        <div class="label">Intitulé:</div>
+                        <div class="control">
+                            <input class="textarea has-fixed-size" id="txa_intitule" rows="1" placeholder="Intitulé de l'intervention"/>
+                        </div>
+                    </div>      
     `;
     contenu.appendChild(conteneurHTML);
     ajouterBoutonRetour(contenu);
@@ -435,6 +447,8 @@ function ControleRemplissage(){
     const val_prix = champPrix?.value || "";
     const champVolume = document.getElementById("txa_volume");
     const val_volume = champVolume?.value || "";
+    const champIntitule = document.getElementById("txa_intitule");
+    const val_intitule = champIntitule?.value || "";
     const kmPrec = parseFloat(document.getElementById("txa_kilometrage_prec")?.value) || 0;
 
     //liste des champs obligatoires selon le type de depense choisi
@@ -444,12 +458,13 @@ function ControleRemplissage(){
         champsObligatoires = champsObligatoires.concat([champKm, champCout, champVolume]);
         idTypeInter = 1;
     } else if (choix === "Nettoyage") {
-        champsObligatoires = champsObligatoires.concat([champKm]);
+        champsObligatoires = champsObligatoires.concat([champKm, champIntitule]);
         idTypeInter = 2;
     } else if (choix === "Réparation") {
-        champsObligatoires = champsObligatoires.concat([champKm]);
+        champsObligatoires = champsObligatoires.concat([champKm, champIntitule]);
         idTypeInter = 3;
     } else if (choix === "Parking/Gardienage") {
+        champsObligatoires = champsObligatoires.concat([champIntitule]);
         idTypeInter = 4;
     } else {
         coloreChamp(slt_immatriculation, false);
@@ -492,7 +507,8 @@ function ControleRemplissage(){
         volume: val_volume !== "" ? parseFloat(val_volume.replace(",", ".")) : null,
         kilometrage: val_kilometrage !== "" ? parseFloat(val_kilometrage.replace(",", ".")) : null,
         id_type_inter: idTypeInter,
-        observation: null
+        observation: null,
+        intitule: val_intitule !== "" ? val_intitule : null
     };
     //envoi de la nouvelle intervention au serveur Flask pour insertion en BDD
     fetch("/nouvelle/intervention", {

@@ -163,15 +163,16 @@ class vehiculeDAO:
                     kilometrage = row["kilometrage"],
                     id_type_inter = row["id_type_inter"],
                     nom_intervention = row["nom_intervention"],
-                    observation = row["observation"]
+                    observation = row["observation"],
+                    intitule = row["intitule"]
                 )
             )
         return donnees
         
-    def insertIntervention(self, immat, date, cout_inter, prix_litre, volume, kilometrage, id_type_inter, observation):
+    def insertIntervention(self, immat, date, cout_inter, prix_litre, volume, kilometrage, id_type_inter, observation, intitule=None):
         cur = self.bdd.cursor()
         requete = self.req['insert_intervention']
-        cur.execute(requete, (immat, date, cout_inter, prix_litre, volume, kilometrage, id_type_inter, observation))
+        cur.execute(requete, (immat, date, cout_inter, prix_litre, volume, kilometrage, id_type_inter, observation, intitule))
         self.bdd.commit()
 
     def insertControleTechnique(self, immat, date_ct, resultat_ct, observation_ct):

@@ -166,7 +166,8 @@ def nouvelleIntervention():
         data["volume"],
         data["kilometrage"],
         data["id_type_inter"],
-        data["observation"]
+        data["observation"],
+        data.get("intitule")
     )
     db.commit()
     return {"message": "nouvelle intervention enregistrée"}, 201

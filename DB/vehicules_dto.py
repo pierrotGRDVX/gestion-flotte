@@ -1,6 +1,6 @@
 class vehiculesDTO:
 
-    def __init__(self,categorie = "", immat = "", date = "", cout_inter = "", prix_litre = "", volume = "", kilometrage = "", id_type_inter = "", nom_intervention = "", observation = "", id_inter = "", marque = "", date_mec = "", num_serie = "", ptac = "", ptra = "", kilometrage_achat = "", prix_achat = "", etat = "", modele = "", id_modele = "", cylindree = "", puissance = "", nbr_place = "", date_ct = "", resultat_ct = "", nbr_etat = 0, energie = ""):
+    def __init__(self,categorie = "", immat = "", date = "", cout_inter = "", prix_litre = "", volume = "", kilometrage = "", id_type_inter = "", nom_intervention = "", observation = "", id_inter = "", intitule = "", marque = "", date_mec = "", num_serie = "", ptac = "", ptra = "", kilometrage_achat = "", prix_achat = "", etat = "", modele = "", id_modele = "", cylindree = "", puissance = "", nbr_place = "", date_ct = "", resultat_ct = "", nbr_etat = 0, energie = ""):
         self.categorie = categorie
         self.immat = immat
         self.marque = marque
@@ -24,6 +24,7 @@ class vehiculesDTO:
         self.id_type_inter = id_type_inter
         self.nom_intervention = nom_intervention
         self.observation = observation
+        self.intitule = intitule
         self.id_inter = id_inter
         self.date_ct = date_ct
         self.resultat_ct = resultat_ct
@@ -77,7 +78,8 @@ class vehiculesDTO:
             "kilometrage": self.kilometrage,
             "id_type_inter": self.id_type_inter,
             "nom_intervention": self.nom_intervention,
-            "observation": self.observation}
+            "observation": self.observation,
+            "intitule": self.intitule}
 
     def listeVehicule(self):
         return {
