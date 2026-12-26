@@ -244,15 +244,30 @@ class vehiculeDAO:
         row = cur.fetchone()
         if row is None:
             return None
-        print("distance et conso du vehicule")
         return vehiculesDTO(
             immat = row["immat"],
-            distance_totale = row["distance_totale"],
-            litres_total = row["litres_total"],
-            distance_annee = row["distance_annee"],
-            litres_annee = row["litres_annee"],
+            energie = row["energie"],
+            unite_energie = row["unite_energie"],
+            unite_consommation = row["unite_consommation"],
+            distance_semaine = row["distance_semaine"],
+            energie_semaine = row["energie_semaine"],
+            consommation_semaine = row["consommation_semaine"],
             distance_mois = row["distance_mois"],
+            energie_mois = row["energie_mois"],
+            consommation_mois = row["consommation_mois"],
+            distance_annee = row["distance_annee"],
+            energie_annee = row["energie_annee"],
+            consommation_annee = row["consommation_annee"],
+            distance_totale = row["distance_totale"],
+            energie_totale = row["energie_totale"],
+            consommation_totale = row["consommation_totale"],
+            distance_moyenne_achat = row["distance_moyenne_achat"],
+            energie_moyenne_achat = row["energie_moyenne_achat"],
+            consommation_moyenne_achat = row["consommation_moyenne_achat"],
+            litres_total = row["litres_total"],
+            litres_annee = row["litres_annee"],
             litres_mois = row["litres_mois"],
+            litres_semaine = row["litres_semaine"],
             distance_moyenne_annee = row["distance_moyenne_annee"],
             distance_moyenne_mois = row["distance_moyenne_mois"]
         )
