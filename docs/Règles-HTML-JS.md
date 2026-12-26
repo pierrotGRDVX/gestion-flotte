@@ -1,4 +1,4 @@
-# Règles JavaScript du projet gestion de flotte
+# Règles HTML et JavaScript du projet gestion de flotte
 
 *Ce fichier enregistre les règles de formatage à respecter dans tous les scripts JavaScript et toutes les pages HTML du dossier `www/`. Toute modification de code doit se conformer à ces règles.*
 
@@ -45,6 +45,18 @@ Chaque script JavaScript du dossier `www/` doit être organisé en **6 parties, 
 
 - Une partie peut être vide, mais le bandeau doit être présent pour garder l'ordre visible.
 - Ne pas modifier la logique du code lors du réordonnancement : on déplace les blocs tels quels.
+
+&nbsp;
+
+---
+
+## 3. Titre de chaque box
+
+Le titre de chaque `box` du projet doit porter l'attribut `id="tag_titre_categorie"` :
+
+```html
+<h1 id="tag_titre_categorie">Titre de la box</h1>
+```
 
 &nbsp;
 
