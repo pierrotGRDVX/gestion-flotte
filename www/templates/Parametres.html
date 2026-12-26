@@ -18,76 +18,22 @@
                     <span>Entreprise</span>
                 </a>
             </li>
+            <li data-tab="tag_personnalisation" role="presentation">
+                <a href="#tag_personnalisation" id="tag_onglet_personnalisation" role="tab" aria-selected="false" aria-controls="tag_personnalisation">
+                    <span class="icon"><i class="fa-solid fa-palette"></i></span>
+                    <span>Personnalisation</span>
+                </a>
+            </li>
+            <li data-tab="tag_gestion_base_donnees" role="presentation">
+                <a href="#tag_gestion_base_donnees" id="tag_onglet_gestion_base_donnees" role="tab" aria-selected="false" aria-controls="tag_gestion_base_donnees">
+                    <span class="icon"><i class="fa-solid fa-database"></i></span>
+                    <span>Gestion base de données</span>
+                </a>
+            </li>
         </ul>
     </div>
 
     <div id="tag_parametres_generaux" class="tab-content" role="tabpanel" aria-labelledby="tag_onglet_general">
-        <!-- box gestion de la base de donnees -->
-        <div class="box">
-            <h1 id="tag_titre_categorie">Gestion de base de données</h1>
-            <div class="fixed-grid has-1-cols">
-                <div class="grid">
-                    <div class="cell">
-                        <div class="field">
-                            <div class="label">Remise à zéro de la BDD (efface toutes les données)</div>
-                            <button class="button is-danger" id="btn_reset">RAZ BDD</button>
-                        </div>
-                    </div>
-                    <div class="cell">
-                        <div class="field">
-                            <div class="label">Insertion des données d'essai (DonneesBaseBDD.sql)</div>
-                            <button class="button is-primary" id="btn_insert_donnees">Insérer les données factices</button>
-                        </div>
-                    </div>
-                    <div class="cell">
-                        <div class="field">
-                            <div class="label">Export CSV d'une table</div>
-                            <div class="field-body">
-                                <div class="field">
-                                    <div class="control">
-                                        <div class="select">
-                                            <select id="slt_table_export"></select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="field">
-                                    <div class="control">
-                                        <button class="button is-primary" id="btn_export_csv">Exporter en CSV</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="cell">
-                        <div class="field">
-                            <div class="label">Import CSV dans une table (ajoute les lignes du fichier)</div>
-                            <div class="field-body">
-                                <div class="field">
-                                    <div class="control">
-                                        <div class="select">
-                                            <select id="slt_table_import"></select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="field">
-                                    <div class="control">
-                                        <input class="file-input" type="file" id="ipt_file_csv" accept=".csv">
-                                        <button class="button is-primary" id="btn_import_csv">Choisir un fichier CSV</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- box personnalisation (a venir) -->
-        <div class="box">
-            <h1 id="tag_titre_categorie">Personnalisation</h1>
-            <p>La personnalisation graphique de la plateforme arrivera prochainement.</p>
-        </div>
-
         <!-- box configuration : categories du code de la route -->
         <div class="box">
             <h1 id="tag_titre_categorie">Configuration : catégories du code de la route</h1>
@@ -152,6 +98,76 @@
                             <option value="CHF">Franc suisse (CHF)</option>
                             <option value="CAD">Dollar canadien (CAD — $)</option>
                         </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tag_personnalisation" class="tab-content" role="tabpanel" aria-labelledby="tag_onglet_personnalisation" style="display: none;">
+        <!-- box personnalisation (a venir) -->
+        <div class="box">
+            <h1 id="tag_titre_categorie">Personnalisation</h1>
+            <p>La personnalisation graphique de la plateforme arrivera prochainement.</p>
+        </div>
+    </div>
+
+    <div id="tag_gestion_base_donnees" class="tab-content" role="tabpanel" aria-labelledby="tag_onglet_gestion_base_donnees" style="display: none;">
+        <!-- box gestion de la base de donnees -->
+        <div class="box">
+            <h1 id="tag_titre_categorie">Gestion de base de données</h1>
+            <div class="fixed-grid has-1-cols">
+                <div class="grid">
+                    <div class="cell">
+                        <div class="field">
+                            <div class="label">Remise à zéro de la BDD (efface toutes les données)</div>
+                            <button class="button is-danger" id="btn_reset">RAZ BDD</button>
+                        </div>
+                    </div>
+                    <div class="cell">
+                        <div class="field">
+                            <div class="label">Insertion des données d'essai (DonneesBaseBDD.sql)</div>
+                            <button class="button is-primary" id="btn_insert_donnees">Insérer les données factices</button>
+                        </div>
+                    </div>
+                    <div class="cell">
+                        <div class="field">
+                            <div class="label">Export CSV d'une table</div>
+                            <div class="field-body">
+                                <div class="field">
+                                    <div class="control">
+                                        <div class="select">
+                                            <select id="slt_table_export"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <div class="control">
+                                        <button class="button is-primary" id="btn_export_csv">Exporter en CSV</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cell">
+                        <div class="field">
+                            <div class="label">Import CSV dans une table (ajoute les lignes du fichier)</div>
+                            <div class="field-body">
+                                <div class="field">
+                                    <div class="control">
+                                        <div class="select">
+                                            <select id="slt_table_import"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <div class="control">
+                                        <input class="file-input" type="file" id="ipt_file_csv" accept=".csv">
+                                        <button class="button is-primary" id="btn_import_csv">Choisir un fichier CSV</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
