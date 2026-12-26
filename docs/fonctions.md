@@ -39,20 +39,25 @@
 
 *fichier routes : routes/proprio\_routes.py · classe DAO : proprioDAO (DB/proprio\_dao.py)*
 
+Pour une base existante, exécuter une fois `DB/migration_personnel.sql` dans DB Browser afin d'ajouter `lieu_naissance` et `telephone_proprio`.
+
 | Description | Fonction Flask | HTTP | Path | Entrée | Sortie | Fonction DAO |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Insérer une nouvelle ville | nouvelleVille(nom\_ville, code\_postal) | POST | /nouvelle/ville | .json | success | insertVille(nom\_ville, code\_postal) |
-| Obtenir le nombre de villes | ⚠️ non implémenté | — | — | — | integer | à créer : returnNbrVille() |
+| Obtenir le nombre de villes | returnNbrVille() | GET | /nbr/ville | — | .json (nbr\_ville) | returnNbrVille() |
 | Obtenir la liste des villes | listeVille() | GET | /liste/ville | — | .json | listeVille() → DTO listeVille() |
 | Supprimer une ville | `supprimerVille(id_ville)` | POST | `/supprimer/ville` | .json | success | `supprimerVille(id_ville)` |
-| Insérer un nouvelle adresse | nouvelleAdresse(id\_ville, num\_rue, rue, complément) | POST | /nouvelle/adresse | .json | success | insertAdresse(...)` mêmes paramètres |
+| Insérer une nouvelle adresse | nouvelleAdresse(id\_ville, num\_rue, rue, complement) | POST | /nouvelle/adresse | .json | success | insertAdresse(...) mêmes paramètres |
 | Obtenir la liste des adresses | listeAdresse() | GET | /liste/adresse | — | .json | listeAdresse() → DTO listeAdresse() |
 | Supprimer une adresse | `supprimerAdresse(id_adresse)` | POST | `/supprimer/adresse` | .json | success | `supprimerAdresse(id_adresse)` |
-| Insérer un nouveau propriétaire | nouveauProprietaire(nom\_proprio, prenom\_proprio, date\_naissance, sexe, email\_proprio, id\_adresse\_proprio, num\_permis) | POST | /nouveau/proprio | .json | success | insert\_pax(...) mêmes paramètres |
-| Obtenir la liste des propriétaires | listeProprio() | GET | /liste/proprietaire | — | .json | listeProprio() → DTO listeProprio() |
+| Insérer un nouveau propriétaire | nouveauProprietaire(nom\_proprio, prenom\_proprio, date\_naissance, lieu\_naissance, sexe, email\_proprio, telephone\_proprio, id\_adresse\_proprio, num\_permis) | POST | /nouveau/proprio | .json | success + id\_proprio | insert\_pax(...) mêmes paramètres |
+| Obtenir la liste des propriétaires | listeProprio() | GET | /liste/proprietaire | — | .json (id\_proprio, nom\_proprio, prenom\_proprio, telephone\_proprio, email\_proprio) | listeProprio() → DTO listeProprio() |
+| Obtenir les infos et documents d'un propriétaire | infoProprio(id\_proprio) | GET | /info/proprio/&lt;id\_proprio&gt; | — | .json (identité, contact, adresse, permis, catégories, documents) | infoProprio(id\_proprio) → DTO infoProprio() |
 | Supprimer un propriétaire | `supprimerProprietaire(id_proprio)` | POST | `/supprimer/proprio` | .json | success | `supprimerProprietaire(id_proprio)` |
 | Insérer un nouveau permis \+ catégories | nouveauPermis(num\_permis, liste\_categorie) | POST | /nouveau/permis | .json | success | insert\_permis(num\_permis, liste\_categorie) |
 | Ajouter une catégorie à un permis | nouvelleCategoriePermis(num\_permis, liste\_categorie) | POST | /nouvelle/categoriepermis | .json | success | insert\_categorie\_permis(num\_permis, liste\_categorie) |
+| Déposer la CNI, le permis ou la photo | deposerDocumentsProprio(id\_proprio) | POST | /documents/proprio/&lt;id\_proprio&gt; | multipart (fichier\_cni, fichier\_permis, fichier\_photo) | success + documents | fichiers dans documents/NOM\_Prenom/ |
+| Télécharger un document | telechargerDocumentProprio(id\_proprio, type\_document) | GET | /documents/proprio/&lt;id\_proprio&gt;/&lt;type\_document&gt; | — | fichier | fichiers dans documents/NOM\_Prenom/ |
 
 &nbsp;
 
@@ -90,10 +95,11 @@
 | Page d'accueil | index() | GET | / | Accueil.html |
 | Gestion des véhicules | Gestion\_Vhl() | GET | /pageGestionVhl | Gestion\_Vhl.html |
 | Nouvelle intervention | Ajout\_Inter() | GET | /pageAjoutInter | Nvle\_Inter.html (reçoit la liste des véhicules) |
-| Ajouter un personnel | Ajout\_Pax() | GET | /pageAjoutPay | Ajouter\_Pax.html |
-| Gestion du personnel | Gestion\_Pax() | GET | /pageGestionPax | Gestion\_Pay.html |
+| Ajouter un personnel | Ajout\_Pax() | GET | /pageAjoutPax | Ajouter\_Pax.html |
+| Gestion du personnel | Gestion\_Pax() | GET | /pageGestionPax | Gestion\_Pax.html |
 | Ajouter un véhicule | Ajout\_Vhl() | GET | /pageAjoutVhl | Ajouter\_Vhl.html |
 | Infos d'un véhicule | pageInfoVhl(valeur) | GET | /pageInfoVhl | Infos\_Vhl.html |
+| Infos d'un personnel | pageInfoPax(valeur) | GET | /pageInfoPax | Infos\_Pax.html |
 | Paramètres | pageParametres() | GET | /pageParametres | Parametres.html |
 
 &nbsp;
@@ -105,8 +111,7 @@
 1. **POST /cars** appelle `VehiculeDAO` (avec majuscule) alors que la classe s'appelle `vehiculeDAO` → erreur à l'exécution.  
 2. **routes/routes\_bdd.py** : fichier inutilisé, importe des modules qui n'existent pas → à supprimer.  
 3. **/razBDD** : la fonction route s'appelle `listeVille` (copier-coller) → à renommer.  
-4. **nombreVille()** : décrit dans l'ancien document mais absent du code.  
-5. **listeMarque()** : existe dans le DAO mais aucune route ne l'expose.
+4. **listeMarque()** : existe dans le DAO mais aucune route ne l'expose.
 
 ---
 

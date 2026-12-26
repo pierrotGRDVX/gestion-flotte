@@ -1,51 +1,30 @@
-
-
 // 1. FETCH
 
-//Telecharge la liste des utilisateurs
-fetch("/liste/proprietaire")
-  .then(response => response.json())
-  .then(data => {
-    console.info(data);
-
-    // selection du conteneur HTML
-    const contenu = document.getElementById("tab_liste_vhl");
-
-    //parcours du taleau "entree"
-    data.forEach(items => {
-
-      //creation du bloc HTML
-      const conteneurHTML = document.createElement("tr");
-
-        conteneurHTML.innerHTML= `
-            <td>${items.id_proprio}</td>
-            <td>${items.nom_proprio}</td>
-            <td>${items.prenom_proprio}</td>
-        `;
-        console.info(typeof(data))
-      contenu.appendChild(conteneurHTML);
-    });
-  })
-  .catch(error => console.error("Erreur lors du chargement du JSON :", error));
-
+async function chargerProprietaires() {
+    try {
+        const response = await fetch("/liste/proprietaire");
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || `Erreur HTTP ${response.status}`);
+        }
+        MAJTableauProprietaires(data);
+    } catch (error) {
+        console.error("Erreur lors du chargement des propriétaires :", error);
+        const tag_erreur = document.getElementById("tag_erreur_chargement");
+        tag_erreur.textContent = "Impossible de charger la liste des propriétaires.";
+        tag_erreur.classList.remove("is-hidden");
+    }
+}
 
 // 2. LECTEURS D'ÉVÈNEMENT HTML
-  document.addEventListener('DOMContentLoaded', () => {
-    const tbody = document.getElementById('tab_liste_vhl');
 
-    // Écouteur d'événement pour les clics sur les lignes du tableau
-    tbody.addEventListener('click', (event) => {
-      const row = event.target.closest('tr'); // Trouve la ligne (<tr>) la plus proche de l'élément cliqué
-      if (!row) return; // Si on n'a pas cliqué sur une ligne, on sort
-
-      // Récupère toutes les cellules (<td>) de la ligne
-      const cells = row.querySelectorAll('td');
-
-      // première cellule = id du personnel
-      const id_proprio = cells[0].textContent;
-
-      // ouvre la page Infos_Pax du personnel sélectionné
-      window.location.href = `/pageInfoPax?valeur=${encodeURIComponent(id_proprio)}`;
+document.addEventListener("DOMContentLoaded", () => {
+    chargerProprietaires();
+    document.getElementById("tab_liste_pax").addEventListener("click", (event) => {
+        const ligne = event.target.closest("tr[data-id-proprio]");
+        if (!ligne) return;
+        const id_proprio = ligne.dataset.idProprio;
+        window.location.href = `/pageInfoPax?valeur=${encodeURIComponent(id_proprio)}`;
     });
 });
 
@@ -56,3 +35,27 @@ fetch("/liste/proprietaire")
 // 5. ENVOI DES DONNÉES UTILISATEUR
 
 // 6. FONCTIONS
+
+function MAJTableauProprietaires(proprietaires) {
+    const contenu = document.getElementById("tab_liste_pax");
+    contenu.innerHTML = "";
+    document.getElementById("tag_liste_vide").classList.toggle("is-hidden", proprietaires.length > 0);
+
+    proprietaires.forEach(function(items) {
+        const ligne = document.createElement("tr");
+        ligne.dataset.idProprio = items.id_proprio;
+        const valeurs = [
+            items.id_proprio,
+            items.nom_proprio,
+            items.prenom_proprio,
+            items.telephone_proprio,
+            items.email_proprio
+        ];
+        valeurs.forEach(function(valeur) {
+            const cellule = document.createElement("td");
+            cellule.textContent = valeur ?? "";
+            ligne.appendChild(cellule);
+        });
+        contenu.appendChild(ligne);
+    });
+}

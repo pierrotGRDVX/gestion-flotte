@@ -1,8 +1,58 @@
-from flask import jsonify, request, Blueprint
+from pathlib import Path
+import re
+import unicodedata
+
+from flask import jsonify, request, Blueprint, current_app, send_from_directory, url_for
 from DB.proprio_dao import proprioDAO
 from DB.db import get_db, close_db
 
 proprio_bp = Blueprint("proprio", __name__)
+
+types_documents = {
+    "cni": ("fichier_cni", {"pdf", "png", "jpg", "jpeg"}),
+    "permis": ("fichier_permis", {"pdf", "png", "jpg", "jpeg"}),
+    "photo": ("fichier_photo", {"png", "jpg", "jpeg"})
+}
+taille_max_documents = 10 * 1024 * 1024
+
+
+def normaliser_nom(valeur):
+    texte = unicodedata.normalize("NFKD", valeur or "")
+    texte = "".join(caractere for caractere in texte if not unicodedata.combining(caractere))
+    texte = re.sub(r"[^A-Za-z0-9]+", "_", texte).strip("_")
+    return texte or "SANS_NOM"
+
+
+def dossier_documents(proprietaire):
+    nom = normaliser_nom(proprietaire.nom_proprio).upper()
+    prenom = "_".join(partie.capitalize() for partie in normaliser_nom(proprietaire.prenom_proprio).split("_"))
+    nom_dossier = f"{nom}_{prenom}"
+    racine = Path(current_app.config.get("DOCUMENTS_DIR", Path(current_app.root_path) / "documents"))
+    noms_fichiers = {
+        "cni": f"CNI_{nom_dossier}",
+        "permis": f"PERMIS_{nom_dossier}",
+        "photo": nom_dossier
+    }
+    return racine / nom_dossier, noms_fichiers
+
+
+def liste_documents(proprietaire):
+    dossier, noms_fichiers = dossier_documents(proprietaire)
+    documents = []
+    if not dossier.is_dir():
+        return documents
+    for type_document, (_, extensions) in types_documents.items():
+        chemins = [dossier / f"{noms_fichiers[type_document]}.{extension}" for extension in sorted(extensions)]
+        chemins = [chemin for chemin in chemins if chemin.is_file()]
+        if not chemins:
+            continue
+        chemin = max(chemins, key=lambda element: element.stat().st_mtime)
+        documents.append({
+            "type_document": type_document,
+            "nom_fichier": chemin.name,
+            "url": url_for("proprio.telechargerDocumentProprio", id_proprio=proprietaire.id_proprio, type_document=type_document)
+        })
+    return documents
 
 
 #ajoute une nouvelle ville
@@ -92,16 +142,18 @@ def nouveauPropriétaire():
     print("reception d'une nouvelle personne")
     db = get_db()
     dao = proprioDAO(db)
-    dao.insert_pax(
+    id_proprio = dao.insert_pax(
         data["nom_proprio"],
         data["prenom_proprio"],
         data["date_naissance"],
+        data["lieu_naissance"],
         data["sexe"],
         data["email_proprio"],
+        data["telephone_proprio"],
         data["id_adresse_proprio"],
-        data["num_permis"])
+        data.get("num_permis"))
     db.commit()
-    return {"message": "nouveau permis enregistré"}
+    return {"message": "nouveau propriétaire enregistré", "id_proprio": id_proprio}, 201
 
 #supprime un proprietaire
 @proprio_bp.route("/supprimer/proprio", methods=["POST"])
@@ -132,7 +184,9 @@ def infoProprio(id_proprio):
     donnee = dao.infoProprio(id_proprio)
     if donnee is None:
         return {"message": "personnel introuvable"}, 404
-    return jsonify(donnee.infoProprio())
+    informations = donnee.infoProprio()
+    informations["documents"] = liste_documents(donnee)
+    return jsonify(informations)
 
 #insere un nouveau permis
 @proprio_bp.route("/nouveau/permis", methods=["POST"])
@@ -159,3 +213,50 @@ def nouvelleCategoriePermis():
         data["liste_categorie"])
     db.commit()
     return {"message":"nouvelles categories du permis ajoutées"}
+
+
+@proprio_bp.route("/documents/proprio/<int:id_proprio>", methods=["POST"])
+def deposerDocumentsProprio(id_proprio):
+    if request.content_length and request.content_length > taille_max_documents:
+        return {"message": "les documents ne doivent pas dépasser 10 Mo au total"}, 413
+    db = get_db()
+    dao = proprioDAO(db)
+    proprietaire = dao.infoProprio(id_proprio)
+    if proprietaire is None:
+        return {"message": "personnel introuvable"}, 404
+
+    dossier, noms_fichiers = dossier_documents(proprietaire)
+    fichiers_valides = []
+    for type_document, (champ, extensions) in types_documents.items():
+        fichier = request.files.get(champ)
+        if fichier is None or not fichier.filename:
+            continue
+        extension = fichier.filename.rsplit(".", 1)[1].lower() if "." in fichier.filename else ""
+        if extension not in extensions:
+            return {"message": f"format non autorisé pour le document {type_document}"}, 400
+        nom_fichier = f"{noms_fichiers[type_document]}.{extension}"
+        fichiers_valides.append((fichier, dossier / nom_fichier))
+
+    if not fichiers_valides:
+        return {"message": "aucun document à enregistrer"}, 400
+
+    dossier.mkdir(parents=True, exist_ok=True)
+    for fichier, destination in fichiers_valides:
+        fichier.save(destination)
+    return {"message": "documents enregistrés", "documents": liste_documents(proprietaire)}, 201
+
+
+@proprio_bp.route("/documents/proprio/<int:id_proprio>/<type_document>")
+def telechargerDocumentProprio(id_proprio, type_document):
+    if type_document not in types_documents:
+        return {"message": "type de document inconnu"}, 404
+    db = get_db()
+    dao = proprioDAO(db)
+    proprietaire = dao.infoProprio(id_proprio)
+    if proprietaire is None:
+        return {"message": "personnel introuvable"}, 404
+    document = next((element for element in liste_documents(proprietaire) if element["type_document"] == type_document), None)
+    if document is None:
+        return {"message": "document introuvable"}, 404
+    dossier, _ = dossier_documents(proprietaire)
+    return send_from_directory(dossier, document["nom_fichier"], as_attachment=True)

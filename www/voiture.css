@@ -25,7 +25,8 @@ body {
             padding-left: 0%;
 }
 
-#tag_titre_categorie{
+#tag_titre_categorie,
+.tag_titre_categorie {
             color: rgb(88, 61, 169);
             text-decoration: underline;
             text-transform: uppercase;

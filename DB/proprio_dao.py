@@ -80,12 +80,12 @@ class proprioDAO:
         return donnees
 
     #fonction d'insertion d'une nouvelle personne
-    def insert_pax(self, nom_proprio, prenom_proprio, date_naissance,sexe, email_proprio, id_adresse_proprio,num_permis):
+    def insert_pax(self, nom_proprio, prenom_proprio, date_naissance, lieu_naissance, sexe, email_proprio, telephone_proprio, id_adresse_proprio, num_permis):
         cur = self.bdd.cursor()
         requete = self.req['insert_pax']
-        cur.execute(requete, (nom_proprio, prenom_proprio, date_naissance,sexe, email_proprio, id_adresse_proprio,num_permis))
+        cur.execute(requete, (nom_proprio, prenom_proprio, date_naissance, lieu_naissance, sexe, email_proprio, telephone_proprio, id_adresse_proprio, num_permis))
         self.bdd.commit()
-        return "bonjour"
+        return cur.lastrowid
 
     def supprimerProprietaire(self, id_proprio):
         cur = self.bdd.cursor()
@@ -103,7 +103,9 @@ class proprioDAO:
                 proprioDTO(
                     id_proprio = row["id_proprio"],
                     nom_proprio = row["nom_proprio"],
-                    prenom_proprio = row["prenom_proprio"]
+                    prenom_proprio = row["prenom_proprio"],
+                    telephone_proprio = row["telephone_proprio"],
+                    email_proprio = row["email_proprio"]
                 )
             )
         return donnees
@@ -122,8 +124,10 @@ class proprioDAO:
             nom_proprio = row["nom_proprio"],
             prenom_proprio = row["prenom_proprio"],
             date_naissance = row["date_naissance"],
+            lieu_naissance = row["lieu_naissance"],
             sexe = row["sexe"],
             email_proprio = row["email_proprio"],
+            telephone_proprio = row["telephone_proprio"],
             num_rue = row["num_rue"],
             rue = row["rue"],
             complement = row["complement"],
