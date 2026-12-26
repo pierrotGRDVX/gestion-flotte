@@ -13,6 +13,7 @@ async function chargerInfosProprio() {
         MAJTitre(items);
         MAJInput(items);
         MAJDocuments(items.documents || []);
+        MAJLiensDocuments(items.documents || []);
     } catch (error) {
         console.error("Erreur lors du chargement du propriétaire :", error);
         const tag_erreur = document.getElementById("tag_erreur_chargement");
@@ -25,6 +26,22 @@ async function chargerInfosProprio() {
 
 document.addEventListener("DOMContentLoaded", chargerInfosProprio);
 
+// Branche les lignes de la barre latérale (photo, permis, carte d'identité)
+document.addEventListener("DOMContentLoaded", () => {
+    types_documents_sidebar.forEach(type => {
+        const btn = document.getElementById(`btn_doc_${type}`);
+        const input = document.getElementById(`ipt_file_${type}`);
+        if (!btn || !input) return;
+        btn.addEventListener("click", () => input.click());
+        input.addEventListener("change", () => {
+            if (input.files && input.files.length > 0) {
+                EnvoyerDocument(type, input.files[0]);
+                input.value = "";
+            }
+        });
+    });
+});
+
 // 3. GESTION DES INTERVENTIONS UTILISATEUR
 
 // 4. CONTRÔLE DES DONNÉES UTILISATEUR
@@ -32,6 +49,51 @@ document.addEventListener("DOMContentLoaded", chargerInfosProprio);
 // 5. ENVOI DES DONNÉES UTILISATEUR
 
 // 6. FONCTIONS
+
+const types_documents_sidebar = ["photo", "permis", "cni"];
+const champs_documents = {
+    photo: "fichier_photo",
+    permis: "fichier_permis",
+    cni: "fichier_cni"
+};
+
+function MAJLiensDocuments(documents) {
+    types_documents_sidebar.forEach(type => {
+        const lien = document.getElementById(`lien_doc_${type}`);
+        if (!lien) return;
+        const doc = (documents || []).find(d => d.type_document === type);
+        if (doc) {
+            lien.href = doc.url;
+            lien.classList.remove("is-hidden");
+        } else {
+            lien.removeAttribute("href");
+            lien.classList.add("is-hidden");
+        }
+    });
+}
+
+function EnvoyerDocument(type, fichier) {
+    const formData = new FormData();
+    formData.append(champs_documents[type], fichier);
+    return fetch(`/documents/proprio/${encodeURIComponent(id_proprio)}`, {
+        method: "POST",
+        body: formData,
+    })
+    .then(async response => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            throw new Error(data.message || `Erreur HTTP ${response.status}`);
+        }
+        console.log("document envoyé", data);
+        MAJDocuments(data.documents || []);
+        MAJLiensDocuments(data.documents || []);
+        return data;
+    })
+    .catch(error => {
+        console.error("Erreur lors de l'envoi du document :", error);
+        alert(`Impossible d'enregistrer le document : ${error.message}`);
+    });
+}
 
 function formatDate(valeur) {
     if (!valeur) return "";
