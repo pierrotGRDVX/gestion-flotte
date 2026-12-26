@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     //date du jour affichée par défaut et formatage auto JJ/MM/AAAA
-    initChampDate("ipt_date");
+    initialiserChampDate("ipt_date");
 });
 
 
@@ -93,14 +93,14 @@ function ChoixPlein(){
     conteneurHTML.id = "tag_box_plein";
     //creation du conteneur choix du plein
     conteneurHTML.innerHTML = `
-                    <h1 id="tag_titre_categorie">Détail des dépenses</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Détail des dépenses</h2>
                     <div class="fixed-grid has-5-cols">
                         <div class="grid">
                             <div class="cell">
                                 <div class="field">
                                     <div class="label">Date:</div>
                                     <div class="control">
-                                        <input class="textarea has-fixed-size" id="txa_date" rows="1" placeholder="00/00/0000"/>    
+                                        <input class="textarea has-fixed-size" id="txa_date" rows="1" placeholder="JJ/MM/AAAA"/>
                                     </div>
                                 </div>
                             </div>
@@ -141,6 +141,7 @@ function ChoixPlein(){
     `;
     contenu.appendChild(conteneurHTML);
     ajouterBoutonRetour(contenu);
+    initialiserChampDate("txa_date");
 }
 
 function MAJinformationsVhl(valeur){
@@ -166,14 +167,14 @@ function ChoixNettoyage(){
     
     //creation du conteneur choix du plein
     conteneurHTML.innerHTML = `
-                    <h1 id="tag_titre_categorie">Détail des dépenses</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Détail des dépenses</h2>
                     <div class="fixed-grid has-3-cols">
                         <div class="grid">
                             <div class="cell">
                                 <div class="field">
                                     <div class="label">Date:</div>
                                     <div class="control">
-                                        <input class="textarea has-fixed-size" id="ipt_date" rows="1" placeholder="00/00/0000"/>    
+                                        <input class="textarea has-fixed-size" id="ipt_date" rows="1" placeholder="JJ/MM/AAAA"/>
                                     </div>
                                 </div>
                             </div>
@@ -204,7 +205,7 @@ function ChoixNettoyage(){
     `;
     contenu.appendChild(conteneurHTML);
     ajouterBoutonRetour(contenu);
-    initChampDate("txa_date");
+    initialiserChampDate("ipt_date");
     //calcul auto du 3e champ quand 2 des 3 sont remplis (volume * prix/L = prix)
     const champVolume = document.getElementById("txa_volume");
     const champCout = document.getElementById("txa_cout");
@@ -234,14 +235,14 @@ function ChoixCT(){
     conteneurHTML.id = "tag_box_plein";
     //creation du conteneur choix du plein
     conteneurHTML.innerHTML = `
-                    <h1 id="tag_titre_categorie">Détail des dépenses</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Détail des dépenses</h2>
                     <div class="fixed-grid has-3-cols">
                         <div class="grid">
                             <div class="cell">
                                 <div class="field">
                                     <div class="label">Date:</div>
                                     <div class="control">
-                                        <input class="textarea has-fixed-size" id="ipt_date" rows="1" placeholder="00/00/0000"/>    
+                                        <input class="textarea has-fixed-size" id="ipt_date" rows="1" placeholder="JJ/MM/AAAA"/>
                                     </div>
                                 </div>
                             </div>
@@ -286,7 +287,7 @@ function ChoixCT(){
     `;
     contenu.appendChild(conteneurHTML);
     ajouterBoutonRetour(contenu);
-    initChampDate("ipt_date");
+    initialiserChampDate("ipt_date");
 };
 
 //affichage du choix netoyage ou réparation
@@ -298,14 +299,14 @@ function ChoixParking(){
     
     //creation du conteneur choix du plein
     conteneurHTML.innerHTML = `
-                    <h1 id="tag_titre_categorie">Détail des dépenses</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Détail des dépenses</h2>
                     <div class="fixed-grid has-2-cols">
                         <div class="grid">
                             <div class="cell">
                                 <div class="field">
                                     <div class="label">Date:</div>
                                     <div class="control">
-                                        <input class="textarea has-fixed-size" id="ipt_date" rows="1" placeholder="00/00/0000"/>    
+                                        <input class="textarea has-fixed-size" id="ipt_date" rows="1" placeholder="JJ/MM/AAAA"/>
                                     </div>
                                 </div>
                             </div>
@@ -328,7 +329,7 @@ function ChoixParking(){
     `;
     contenu.appendChild(conteneurHTML);
     ajouterBoutonRetour(contenu);
-    initChampDate("ipt_date");
+    initialiserChampDate("ipt_date");
     };
 
 
@@ -360,9 +361,9 @@ function enregistrerControleTechnique(){
 
     //validation : immatriculation, date et resultat obligatoires
     coloreChamp(slt_immatriculation, val_immat === "" || val_immat === "--Sélectionner--");
-    coloreChamp(champDate, val_date.trim() === "");
-    if (val_immat === "" || val_immat === "--Sélectionner--" || val_date.trim() === "") {
-        alert("Remplir l'immatriculation et la date (champs en rouge)");
+    coloreChamp(champDate, !dateFRValide(val_date));
+    if (val_immat === "" || val_immat === "--Sélectionner--" || !dateFRValide(val_date)) {
+        alert("Remplir l'immatriculation et une date valide au format JJ/MM/AAAA (champs en rouge)");
         return false;
     }
     if (!radioCoche) {
@@ -371,7 +372,7 @@ function enregistrerControleTechnique(){
     }
 
     //convertit la date JJ/MM/AAAA en AAAA-MM-JJ pour la base de donnees
-    const dateBDD = val_date.split("/").reverse().join("-");
+    const dateBDD = formatDateISO(val_date);
     const donneesCT = {
         immat: val_immat,
         date_ct: dateBDD,
@@ -455,6 +456,11 @@ function ControleRemplissage(){
         alert("Remplir toutes les données (champs en rouge)");
         return false;
     }
+    if (!dateFRValide(val_date)) {
+        coloreChamp(champDate, true);
+        alert("La date doit être valide et au format JJ/MM/AAAA.");
+        return false;
+    }
 
     //verifie que le kilometrage saisi est superieur au precedent kilometrage
     if (champKm && val_kilometrage !== "") {
@@ -467,7 +473,7 @@ function ControleRemplissage(){
     }
 
     //convertit la date JJ/MM/AAAA en AAAA-MM-JJ pour la base de donnees
-    const dateBDD = val_date.split("/").reverse().join("-");
+    const dateBDD = formatDateISO(val_date);
 
     const donnees = {
         immat: val_immat,
@@ -518,9 +524,9 @@ function enregistrerControleTechnique(){
 
     //validation : immatriculation, date et resultat obligatoires
     coloreChamp(slt_immatriculation, val_immat === "" || val_immat === "--Sélectionner--");
-    coloreChamp(champDate, val_date.trim() === "");
-    if (val_immat === "" || val_immat === "--Sélectionner--" || val_date.trim() === "") {
-        alert("Remplir l'immatriculation et la date (champs en rouge)");
+    coloreChamp(champDate, !dateFRValide(val_date));
+    if (val_immat === "" || val_immat === "--Sélectionner--" || !dateFRValide(val_date)) {
+        alert("Remplir l'immatriculation et une date valide au format JJ/MM/AAAA (champs en rouge)");
         return false;
     }
     if (!radioCoche) {
@@ -529,7 +535,7 @@ function enregistrerControleTechnique(){
     }
 
     //convertit la date JJ/MM/AAAA en AAAA-MM-JJ pour la base de donnees
-    const dateBDD = val_date.split("/").reverse().join("-");
+    const dateBDD = formatDateISO(val_date);
     const donneesCT = {
         immat: val_immat,
         date_ct: dateBDD,
@@ -560,32 +566,6 @@ function enregistrerControleTechnique(){
 
 
 // 6. FONCTIONS
-
-//retourne la date du jour au format JJ/MM/AAAA
-function dateDuJourJJMMAAAA(){
-    const d = new Date();
-    const jj = String(d.getDate()).padStart(2, "0");
-    const mm = String(d.getMonth() + 1).padStart(2, "0");
-    const aaaa = d.getFullYear();
-    return jj + "/" + mm + "/" + aaaa;
-}
-
-//remplit le champ avec la date du jour et formate la saisie en JJ/MM/AAAA
-function initChampDate(idChamp){
-    const champ = document.getElementById(idChamp);
-    if (!champ) return;
-    champ.value = dateDuJourJJMMAAAA();
-    champ.addEventListener("input", function(e) {
-        let value = e.target.value.replace(/\D/g, "").slice(0, 8); // Supprime tout sauf chiffres
-        if (value.length > 2) {
-            value = value.slice(0,2) + "/" + value.slice(2);
-        }
-        if (value.length > 5) {
-            value = value.slice(0,5) + "/" + value.slice(5,9);
-        }
-        e.target.value = value;
-    });
-}
 
 
 

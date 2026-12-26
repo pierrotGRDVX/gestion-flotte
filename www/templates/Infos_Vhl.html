@@ -28,7 +28,7 @@
             <div id="tab_identite" class="tab-content">
                 <!box 1 : carte grise>
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Carte grise:</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Carte grise:</h2>
                     <div class="fixed-grid has-2-cols">
                         <div class="grid">     
                             <div class="cell">
@@ -58,7 +58,7 @@
                             <div class="cell">
                                 <div class="field">
                                     <div class="label">Date de mise en circulation:</div>
-                                    <input class="has-fixed-size input" id="ipt_mise_en_circulation" type="text" readonly placeholder="00/00/0000" rows="1">   
+                                    <input class="has-fixed-size input" id="ipt_mise_en_circulation" type="text" readonly placeholder="JJ/MM/AAAA" rows="1">
                                 </div>
                             </div>
                             <div class="cell">
@@ -79,7 +79,7 @@
 
                 <!box 2 : infos a l'achat du vehicule>
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Infos à l'achat du véhicule:</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Infos à l'achat du véhicule:</h2>
                     <div class="fixed-grid has-2-cols">
                         <div class="grid">
                             <div class="cell">
@@ -115,7 +115,7 @@
                                 <div class="field">
                                     <div class="label">date du contrôle technique:</div>
                                     <div class="control">
-                                        <input class="input" id="ipt_date_ct" type="text" readonly placeholder="00/00/0000">
+                                        <input class="input" id="ipt_date_ct" type="text" readonly placeholder="JJ/MM/AAAA">
                                     </div>    
                                 </div>
                             </div>
@@ -125,7 +125,7 @@
 
                 <!box 3 : lier le vehicule a une personne>
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Lier le véhicule à une personne:</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Lier le véhicule à une personne:</h2>
                     <div class="field">
                         <div class="label">Propriétaire:</div>
                         <div class="control">
@@ -136,7 +136,7 @@
 
                 <! box enregistrer>
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Enregistrer</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Enregistrer</h2>
                     <button id="btn_enregistrer" class="button is-primary">Envoyer</button>
                 </div>
 
@@ -144,7 +144,7 @@
 
             <!onglet 2 : onglet pleins et distance parcourus>
             <div class="box">
-                <h1 id="tag_titre_categorie">Distances parcourus:</h1>
+                <h2 class="title is-4 tag_titre_categorie">Distances parcourus:</h2>
                 <div class="fixed-grid has-4-cols">
                     <div class="grid">
                         <div class="cell is-col-span-2">
@@ -193,7 +193,7 @@
             </div>
             <div id="tab_pleins" class="tab-content" style="display:none">
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Pleins du véhicule:</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Pleins du véhicule:</h2>
                     <table class="table is-striped is-fullwidth" id="tab_pleins">
                         <thead>
                             <tr>
@@ -209,7 +209,7 @@
                     </table>
                 </div>
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Distances et consommations:</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Distances et consommations:</h2>
                     <div class="fixed-grid has-2-cols">
                         <div class="grid">
                             <div class="cell">
@@ -264,7 +264,7 @@
                     </div>
                 </div>
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Consommation en fonction du kilométrage:</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Consommation en fonction du kilométrage:</h2>
                     <canvas id="tag_graph_pleins"></canvas>
                 </div>
             </div>
@@ -272,7 +272,7 @@
             <!onglet 3 : tableau des autres interventions>
             <div id="tab_interventions" class="tab-content" style="display:none">
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Interventions du véhicule:</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Interventions du véhicule:</h2>
                     <table class="table is-striped is-fullwidth" id="tab_interventions">
                         <thead>
                             <tr>
@@ -288,7 +288,7 @@
                     </table>
                 </div>
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Contrôle technique</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Contrôle technique</h2>
                     <div class="field is-grouped is-grouped-multiline">
                         <div class="control">
                             <div class="tags has-addons">
@@ -311,7 +311,7 @@
                     </table>
                 </div>
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Intervention</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Intervention</h2>
                     <table class="table is-striped is-fullwidth" id="tab_CT">
                         <thead>
                             <tr>
@@ -329,7 +329,7 @@
             <!onglet 4 : données calculées (à développer)>
             <div id="tab_calculs" class="tab-content" style="display:none">
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Données calculées</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Données calculées</h2>
                     
                 </div>
             </div>
@@ -337,7 +337,7 @@
             <!onglet 5 : graphiques (à développer)>
             <div id="tab_graphiques" class="tab-content" style="display:none">
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Graphiques</h1>
+                    <h2 class="title is-4 tag_titre_categorie">Graphiques</h2>
                     <p>À développer.</p>
                 </div>
             </div>
@@ -358,7 +358,7 @@
                     <div class="modal-background"></div>
                     <div class="modal-content" id="tag_contenu_popup">
                         <div class="box">
-                            <h2 class="title is-4">Changer état</h2>
+                            <h2 class="title is-4 tag_titre_categorie">Changer état</h2>
                              <div class="grid has-3-cols is-column-gap-1 is-col-min-2">
                                 <div class="cell"><button class="button is-success is-fullwidth" id="btn_ok">Ok</button></div>
                                 <div class="cell"><button class="button is-warning is-fullwidth" id="btn_ed">Endommagé</button></div>

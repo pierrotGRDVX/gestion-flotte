@@ -25,16 +25,16 @@ body {
             padding-left: 0%;
 }
 
-#tag_titre_categorie,
-.tag_titre_categorie {
-            color: rgb(88, 61, 169);
-            text-decoration: underline;
-            text-transform: uppercase;
-            text-size-adjust: 40px;
-            font-weight: bold ;
-            font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;    
-             padding: 1rem;
-
+.box .tag_titre_categorie {
+    margin: 0 0 1rem;
+    padding: 0;
+    color: rgb(88, 61, 169);
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: underline;
+    text-transform: uppercase;
 }
 
 .box {

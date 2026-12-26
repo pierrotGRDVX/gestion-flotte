@@ -95,19 +95,6 @@ function EnvoyerDocument(type, fichier) {
     });
 }
 
-function formatDate(valeur) {
-    if (!valeur) return "";
-    const parties = String(valeur).split(/[-/]/);
-    if (parties.length !== 3) return String(valeur);
-    if (parties[0].length === 4) {
-        return `${parties[2].padStart(2, "0")}/${parties[1].padStart(2, "0")}/${parties[0]}`;
-    }
-    if (parties[2].length === 4) {
-        return `${parties[0].padStart(2, "0")}/${parties[1].padStart(2, "0")}/${parties[2]}`;
-    }
-    return String(valeur);
-}
-
 function formatSexe(valeur) {
     if (valeur === "M" || valeur === "Homme") return "Homme";
     if (valeur === "F" || valeur === "Femme") return "Femme";
@@ -127,7 +114,7 @@ function MAJInput(items) {
     document.getElementById("ipt_id").value = items.id_proprio ?? "";
     document.getElementById("ipt_nom").value = items.nom_proprio ?? "";
     document.getElementById("ipt_prenom").value = items.prenom_proprio ?? "";
-    document.getElementById("ipt_naissance").value = formatDate(items.date_naissance);
+    document.getElementById("ipt_naissance").value = formatDateFR(items.date_naissance);
     document.getElementById("ipt_lieu_naissance").value = items.lieu_naissance ?? "";
     document.getElementById("ipt_sexe").value = formatSexe(items.sexe);
     document.getElementById("ipt_telephone").value = items.telephone_proprio ?? "";

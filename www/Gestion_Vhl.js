@@ -48,7 +48,7 @@ fetch("/liste/vehicule")
 
     // priorite de tri : 0 = CT depasse, 1 = non_roulant, 2 = CT < 2 mois, 3 = endommage, 4 = autres
     function priorite(items){
-      const dateCT = items.date_ct ? new Date(items.date_ct) : null;
+      const dateCT = dateVersObjetLocal(items.date_ct);
       if(dateCT && dateCT < aujourdhui) return 0;
       if(items.etat === "non_roulant") return 1;
       if(dateCT && dateCT <= limiteCT) return 2;
@@ -89,12 +89,8 @@ fetch("/liste/vehicule")
         val_etat = `<td class="has-background-danger has-text-white">${items.etat}</td>`}
 
       //MEF de la colonne CT (mise en evidence si a moins de 2 mois), format JJ/MM/AAAA
-      const dateCT = items.date_ct ? new Date(items.date_ct) : null;
-      let date_ct_fr = "";
-      if(dateCT){
-        const jj = String(dateCT.getDate()).padStart(2, "0");
-        const mm = String(dateCT.getMonth() + 1).padStart(2, "0");
-        date_ct_fr = `${jj}/${mm}/${dateCT.getFullYear()}`}
+      const dateCT = dateVersObjetLocal(items.date_ct);
+      const date_ct_fr = formatDateFR(items.date_ct);
       let val_ct = `<td>${date_ct_fr}</td>`;
       if(dateCT && dateCT <= limiteCT){
         val_ct = `<td class="has-background-warning has-text-black">${date_ct_fr}</td>`}

@@ -1,6 +1,7 @@
 from flask import jsonify, request, Blueprint
 from DB.vehicules_dao import vehiculeDAO
 from DB.db import get_db, close_db
+from DB.dates import date_vers_iso
 
 vehicules_bp = Blueprint("vehicules", __name__)
 
@@ -9,12 +10,16 @@ vehicules_bp = Blueprint("vehicules", __name__)
 def nouveauVehicule():
     data = request.json
     print(data)
+    try:
+        date_mec = date_vers_iso(data["date_mec"])
+    except ValueError as error:
+        return {"message": str(error)}, 400
     db = get_db()
     dao = vehiculeDAO(db)
 
     dao.insertVehicule(
         data["immat"],
-        data["date_mec"],
+        date_mec,
         data["id_proprio"],
         data["id_modele"],
         data["num_serie"],
@@ -158,11 +163,15 @@ def infoVehicule(immat):
 def nouvelleIntervention():
     data = request.json
     print("reception données nouvelle intervention")
+    try:
+        date_intervention = date_vers_iso(data["date"])
+    except ValueError as error:
+        return {"message": str(error)}, 400
     db = get_db()
     dao = vehiculeDAO(db)
     dao.insertIntervention(
         data["immat"],
-        data["date"],
+        date_intervention,
         data["cout_inter"],
         data["prix_litre"],
         data["volume"],
@@ -179,11 +188,15 @@ def nouvelleIntervention():
 def nouveauControleTechnique():
     data = request.json
     print("reception données nouveau contrôle technique")
+    try:
+        date_ct = date_vers_iso(data["date_ct"])
+    except ValueError as error:
+        return {"message": str(error)}, 400
     db = get_db()
     dao = vehiculeDAO(db)
     dao.insertControleTechnique(
         data["immat"],
-        data["date_ct"],
+        date_ct,
         data["resultat_ct"],
         data.get("observation_ct")
     )

@@ -5,6 +5,7 @@ import unicodedata
 from flask import jsonify, request, Blueprint, current_app, send_from_directory, url_for
 from DB.proprio_dao import proprioDAO
 from DB.db import get_db, close_db
+from DB.dates import date_vers_iso
 
 proprio_bp = Blueprint("proprio", __name__)
 
@@ -140,12 +141,16 @@ def listeAdresse():
 def nouveauPropriétaire():
     data =request.json
     print("reception d'une nouvelle personne")
+    try:
+        date_naissance = date_vers_iso(data["date_naissance"])
+    except ValueError as error:
+        return {"message": str(error)}, 400
     db = get_db()
     dao = proprioDAO(db)
     id_proprio = dao.insert_pax(
         data["nom_proprio"],
         data["prenom_proprio"],
-        data["date_naissance"],
+        date_naissance,
         data["lieu_naissance"],
         data["sexe"],
         data["email_proprio"],
