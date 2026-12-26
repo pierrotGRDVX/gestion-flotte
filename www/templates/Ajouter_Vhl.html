@@ -20,9 +20,9 @@
 
         <!contenu Principale>    
         <div class="contenue-central">
-            <!box contenant les informations presentes sur le certificat d'Immatriculation>
+            <!box 1 : carte grise>
             <div class="box">
-                <h1 id="tag_titre_categorie">Caractérsitiques techniques:</h1>
+                <h1 id="tag_titre_categorie">Carte grise:</h1>
                 <div class="fixed-grid has-2-cols">
                     <div class="grid">     
                         <div class="cell">
@@ -33,9 +33,15 @@
                                 </div>    
                             </div>
                         </div>
-                        <div class="cell"></div>
-                        <div class="cell is-row-start-2">
-                            
+                        <div class="cell">
+                            <div class="field">
+                                <div class="label">Télécharger la carte grise:</div>
+                                <div class="control">
+                                    <input class="input" id="ipt_carte_grise" type="file" accept=".pdf,.jpg,.jpeg,.png">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cell is-row-start-3">
                             <div class="field">
                                 <div class="label">Marque:</div>
                                 <div class="select">
@@ -82,11 +88,11 @@
                         </div>
                     </div>
                 </div>
-                    
             </div>
-            <! box contenant les informations sur l'état du véhicule à l'acquisition>
+
+            <!box 2 : infos a l'achat du vehicule>
             <div class="box">
-                <h1 id="tag_titre_categorie">Etat à l'acquisition:</h1>
+                <h1 id="tag_titre_categorie">Infos à l'achat du véhicule:</h1>
                 <div class="fixed-grid has-2-cols">
                     <div class="grid">
                         <div class="cell">
@@ -121,6 +127,19 @@
                                 </div>    
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!box 3 : lier le vehicule a une personne>
+            <div class="box">
+                <h1 id="tag_titre_categorie">Lier le véhicule à une personne:</h1>
+                <div class="field">
+                    <div class="label">Propriétaire:</div>
+                    <div class="select">
+                        <select id="slt_proprio">
+                            <option>--Sélectionner--</option>
+                        </select>
                     </div>
                 </div>
             </div>
