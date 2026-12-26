@@ -6,6 +6,24 @@
         <div class="field">
             <a class="button btn_sidebar" id="btn_retour_liste" href="/pageGestionPax">Retour à la liste</a>
         </div>
+        <div class="field">
+            <div class="label">Photo du personnel</div>
+            <button class="button btn_sidebar" id="btn_doc_photo" type="button">Choisir une photo</button>
+            <input type="file" id="ipt_file_photo" accept="image/png,image/jpeg" hidden>
+            <a id="lien_doc_photo" class="is-hidden" target="_blank" rel="noopener">Télécharger la photo</a>
+        </div>
+        <div class="field">
+            <div class="label">Permis de conduire</div>
+            <button class="button btn_sidebar" id="btn_doc_permis" type="button">Choisir un fichier</button>
+            <input type="file" id="ipt_file_permis" accept=".pdf,image/png,image/jpeg" hidden>
+            <a id="lien_doc_permis" class="is-hidden" target="_blank" rel="noopener">Télécharger le permis</a>
+        </div>
+        <div class="field">
+            <div class="label">Carte d'identité</div>
+            <button class="button btn_sidebar" id="btn_doc_cni" type="button">Choisir un fichier</button>
+            <input type="file" id="ipt_file_cni" accept=".pdf,image/png,image/jpeg" hidden>
+            <a id="lien_doc_cni" class="is-hidden" target="_blank" rel="noopener">Télécharger la carte d'identité</a>
+        </div>
     </aside>
 </div>
 
