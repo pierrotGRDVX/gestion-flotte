@@ -70,7 +70,7 @@ Pour initialiser une base avec DB Browser, exécuter les scripts dans cet ordre 
 1. `DB/création base de données.sql` supprime et recrée les 15 tables, puis insère les catégories, énergies, résultats de contrôle technique et types d'intervention.
 2. `DB/DonneesBaseBDD.sql` supprime les données existantes, puis génère 10 propriétaires, 10 véhicules, 20 contrôles techniques et 120 interventions aléatoires et cohérents.
 
-**Attention : ces deux scripts sont destructifs.** Sauvegarder `DB/vehicules.db` avant de les exécuter sur une base contenant des données à conserver. Les dates sont stockées au format SQLite `AAAA-MM-JJ`.
+**Attention : ces deux scripts sont destructifs.** Sauvegarder `DB/vehicules.db` avant de les exécuter sur une base contenant des données à conserver. Les dates sont stockées au format SQLite `AAAA-MM-JJ` et converties au format `JJ/MM/AAAA` dans les pages et les réponses JSON.
 
 | Description | Fonction Flask | HTTP | Path | Entrée | Sortie | Fonction DAO |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |

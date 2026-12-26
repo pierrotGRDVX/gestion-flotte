@@ -92,8 +92,8 @@ Save.addEventListener('click', async () => {
     val_model = document.getElementById('slt_model').value
     val_km = document.getElementById('ipt_kilometrage').value
     val_couleur = document.getElementById('ipt_couleur').value
-    val_date_mec = document.getElementById('ipt_mise_en_circulation').value
-    val_ct = document.getElementById('ipt_date_ct').value
+    val_date_mec = formatDateISO(document.getElementById('ipt_mise_en_circulation').value)
+    val_ct = formatDateISO(document.getElementById('ipt_date_ct').value)
     val_prix = document.getElementById('ipt_prix').value
     val_energie = document.getElementById('slt_energie').value
 
@@ -297,34 +297,14 @@ document.getElementById("ipt_immatriculation").addEventListener("input", functio
 //Lecture en continue
 document.getElementById("ipt_mise_en_circulation").addEventListener("input", function(e) {
 
-    let value = e.target.value.replace(/\D/g, ""); // Supprime tout sauf chiffres
-
-    if (value.length > 2) {
-        value = value.slice(0,2) + "-" + value.slice(2);
-    }
-
-    if (value.length > 5) {
-        value = value.slice(0,5) + "-" + value.slice(5,9);
-    }
-
-    e.target.value = value;
+    formaterChampDate(e.target);
     });
 
 //MEF de l'input date CT
 //Lecture en continue
 document.getElementById("ipt_date_ct").addEventListener("input", function(e) {
 
-    let value = e.target.value.replace(/\D/g, ""); // Supprime tout sauf chiffres
-
-    if (value.length > 2) {
-        value = value.slice(0,2) + "-" + value.slice(2);
-    }
-
-    if (value.length > 5) {
-        value = value.slice(0,5) + "-" + value.slice(5,9);
-    }
-
-    e.target.value = value;
+    formaterChampDate(e.target);
     });
 
 

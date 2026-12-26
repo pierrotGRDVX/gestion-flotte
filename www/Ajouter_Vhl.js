@@ -124,14 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
     ['ipt_mise_en_circulation', 'ipt_date_ct'].forEach(id => {
         document.getElementById(id).addEventListener('input', function(e) {
-            let value = e.target.value.replace(/\D/g, ''); // Supprime tout sauf les chiffres
-            if (value.length > 2) {
-                value = value.slice(0, 2) + '/' + value.slice(2);
-            }
-            if (value.length > 5) {
-                value = value.slice(0, 5) + '/' + value.slice(5, 9);
-            }
-            e.target.value = value;
+            formaterChampDate(e.target);
         });
     });
 });
@@ -161,10 +154,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const kilometrage = document.getElementById('ipt_kilometrage').value.replace(/[^0-9]/g, '');
         const prix = document.getElementById('ipt_prix').value.replace(/[^0-9]/g, '');
         // date JJ/MM/AAAA -> AAAA-MM-JJ
-        const dateMecBrute = document.getElementById('ipt_mise_en_circulation').value.replace(/\D/g, '');
-        const dateMec = dateMecBrute.length === 8
-            ? dateMecBrute.slice(4, 8) + '-' + dateMecBrute.slice(2, 4) + '-' + dateMecBrute.slice(0, 2)
-            : null;
+        const dateMecSaisie = document.getElementById('ipt_mise_en_circulation').value;
+        const dateCTSaisie = document.getElementById('ipt_date_ct').value;
+        const dateMec = formatDateISO(dateMecSaisie);
+        const dateCT = formatDateISO(dateCTSaisie);
+        if ((dateMecSaisie && !dateMec) || (dateCTSaisie && !dateCT)) {
+            alert("Les dates doivent être valides et au format JJ/MM/AAAA.");
+            return;
+        }
 
         const radioCat = document.querySelector('input[name="categorie"]:checked');
 
@@ -184,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
             categorie: radioCat ? radioCat.value : null,
             marque: document.getElementById('slt_marque').value,
             modele: document.getElementById('slt_model').value,
-            date_ct: document.getElementById('ipt_date_ct').value
+            date_ct: dateCT
         };
         console.log('donnees a envoyer', data);
 

@@ -1,3 +1,6 @@
+from DB.dates import date_vers_fr
+
+
 class proprioDTO:
 
     def __init__(self,id_ville = None,nom_ville = None, code_postal = None, id_adresse = None,  num_rue = None,rue = None, complement = None,id_proprio = None, nom_proprio=None, prenom_proprio = None, date_naissance = None, lieu_naissance = None, sexe = None, email_proprio = None, telephone_proprio = None, id_adresse_proprio = None, num_permis = None, liste_categorie = None):
@@ -49,7 +52,7 @@ class proprioDTO:
             "id_proprio": self.id_proprio,
             "nom_proprio": self.nom_proprio,
             "prenom_proprio": self.prenom_proprio,
-            "date_naissance": self.date_naissance,
+            "date_naissance": date_vers_fr(self.date_naissance),
             "lieu_naissance": self.lieu_naissance,
             "sexe": self.sexe,
             "email_proprio": self.email_proprio,

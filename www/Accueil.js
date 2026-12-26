@@ -37,7 +37,7 @@ fetch("/liste/vehicule")
 
     // priorite de tri : 0 = CT depasse, 1 = non_roulant, 2 = CT < 2 mois, 3 = endommage, 4 = autres
     function priorite(items){
-      const dateCT = items.date_ct ? new Date(items.date_ct) : null;
+      const dateCT = dateVersObjetLocal(items.date_ct);
       if(dateCT && dateCT < aujourdhui) return 0;
       if(items.etat === "non_roulant") return 1;
       if(dateCT && dateCT <= limiteCT) return 2;
@@ -62,7 +62,7 @@ fetch("/liste/vehicule")
         val_etat = `<td><span class="icon has-text-danger"><i class="fas fa-ban"></i></span></td>`}
 
       //MEF de la colonne CT (icone selon echeance)
-      const dateCT = items.date_ct ? new Date(items.date_ct) : null;
+      const dateCT = dateVersObjetLocal(items.date_ct);
       let val_ct = `<td><span class="icon has-text-success"><i class="fas fa-check-square"></i></span></td>`;
       if(dateCT && dateCT < aujourdhui){
         val_ct = `<td><span class="icon has-text-danger"><i class="fas fa-ban"></i></span></td>`}

@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("tag_formulaire_pax").addEventListener("submit", enregistrerFormulaire);
 
     document.getElementById("ipt_naissance").addEventListener("input", function(event) {
-        formaterSaisieDate(event.target);
+        formaterChampDate(event.target);
     });
     document.querySelectorAll(".contenue-central input, .contenue-central select").forEach(function(champ) {
         champ.addEventListener("input", () => champ.classList.remove("is-danger", "champ-invalide"));
@@ -158,7 +158,7 @@ async function enregistrerFormulaire(event) {
         const donnees_proprio = {
             nom_proprio: document.getElementById("ipt_nom").value.trim(),
             prenom_proprio: document.getElementById("ipt_prenom").value.trim(),
-            date_naissance: formatDatePourBDD(document.getElementById("ipt_naissance").value),
+            date_naissance: formatDateISO(document.getElementById("ipt_naissance").value),
             lieu_naissance: document.getElementById("ipt_lieu_naissance").value.trim(),
             sexe: document.querySelector('input[name="sexe"]:checked').value,
             email_proprio: document.getElementById("ipt_email").value.trim(),
@@ -212,18 +212,6 @@ function controleChamps(id_champs) {
     return resultat;
 }
 
-function dateEstValide(valeur) {
-    const parties = valeur.split("/");
-    if (parties.length !== 3 || parties[0].length !== 2 || parties[1].length !== 2 || parties[2].length !== 4) {
-        return false;
-    }
-    const jour = Number(parties[0]);
-    const mois = Number(parties[1]);
-    const annee = Number(parties[2]);
-    const date = new Date(Date.UTC(annee, mois - 1, jour));
-    return date.getUTCFullYear() === annee && date.getUTCMonth() === mois - 1 && date.getUTCDate() === jour;
-}
-
 function controleRemplissage() {
     let resultat = controleChamps([
         "ipt_nom",
@@ -236,7 +224,7 @@ function controleRemplissage() {
     ]);
 
     const champ_date = document.getElementById("ipt_naissance");
-    if (champ_date.value && !dateEstValide(champ_date.value)) {
+    if (champ_date.value && !dateFRValide(champ_date.value)) {
         champ_date.classList.add("is-danger", "champ-invalide");
         resultat = false;
     }
@@ -379,22 +367,6 @@ function MAJSelectionCategorie(categories) {
         label.appendChild(document.createTextNode(` ${categorie}`));
         conteneur.appendChild(label);
     });
-}
-
-function formaterSaisieDate(champ) {
-    const chiffres = champ.value.replace(/\D/g, "").slice(0, 8);
-    if (chiffres.length > 4) {
-        champ.value = `${chiffres.slice(0, 2)}/${chiffres.slice(2, 4)}/${chiffres.slice(4)}`;
-    } else if (chiffres.length > 2) {
-        champ.value = `${chiffres.slice(0, 2)}/${chiffres.slice(2)}`;
-    } else {
-        champ.value = chiffres;
-    }
-}
-
-function formatDatePourBDD(valeur) {
-    const parties = valeur.split("/");
-    return `${parties[2]}-${parties[1]}-${parties[0]}`;
 }
 
 function viderChamps(...id_champs) {

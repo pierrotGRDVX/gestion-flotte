@@ -126,23 +126,16 @@ function SaveChangementEtat(){
 
 // 6. FONCTIONS
 
-function formatDate(iso){
-      if (!iso) return "";
-      const parties = iso.split("-");
-      if (parties.length !== 3) return iso;
-      return parties[2] + "/" + parties[1] + "/" + parties[0];
-    };
-
 //met a jour le tag CT selon la date et le resultat du dernier controle technique
-function MAJTagCT(dateCtIso, resultatCt){
+function MAJTagCT(dateCtValeur, resultatCt){
     const tag = document.getElementById('tag_ct');
     if (!tag) return;
     let classe = "is-success";
     let texte = "";
     let icone = '<i class="fas fa-check-square"></i>';
+    const dateCt = dateVersObjetLocal(dateCtValeur);
 
-    if (dateCtIso && resultatCt) {
-        const dateCt = new Date(dateCtIso + "T00:00:00");
+    if (dateCt && resultatCt) {
         const maintenant = new Date();
         maintenant.setHours(0, 0, 0, 0);
         const ilY2Ans = new Date(maintenant);
@@ -188,10 +181,10 @@ function MAJInput(items){
       document.getElementById('ipt_immatriculation').value = items.immat;
       document.getElementById('ipt_marque').value = items.marque;
       document.getElementById('ipt_model').value = items.modele;
-      document.getElementById('ipt_mise_en_circulation').value = formatDate(items.date_mec);
+      document.getElementById('ipt_mise_en_circulation').value = formatDateFR(items.date_mec);
       document.getElementById('ipt_couleur').value = items.couleur;
       document.getElementById('ipt_kilometrage').value = items.kilometrage;
-      document.getElementById('ipt_date_ct').value = formatDate(items.date_ct);
+      document.getElementById('ipt_date_ct').value = formatDateFR(items.date_ct);
       MAJTagCT(items.date_ct, items.resultat_ct);
       document.getElementById('ipt_energie').value = items.energie;
       document.getElementById('ipt_prix').value = items.prix_achat;
@@ -231,9 +224,9 @@ function MAJTableauInterventions(interventions){
       tbodyInter.innerHTML = "";
       interventions.forEach(function(inter){
         if (inter.nom_intervention === "plein"){
-          tbodyPleins.appendChild(ligneTableau([formatDate(inter.date), inter.kilometrage, inter.cout_inter, inter.prix_litre, inter.volume]));
+          tbodyPleins.appendChild(ligneTableau([formatDateFR(inter.date), inter.kilometrage, inter.cout_inter, inter.prix_litre, inter.volume]));
         } else {
-          tbodyInter.appendChild(ligneTableau([formatDate(inter.date), inter.nom_intervention, inter.kilometrage, inter.cout_inter, inter.observation]));
+          tbodyInter.appendChild(ligneTableau([formatDateFR(inter.date), inter.nom_intervention, inter.kilometrage, inter.cout_inter, inter.observation]));
         }
       });
     };

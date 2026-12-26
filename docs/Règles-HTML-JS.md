@@ -62,6 +62,16 @@ Le titre de chaque `box` du projet doit être un `h2` portant les classes `title
 
 ---
 
+## 4. Format des dates
+
+Dans les pages HTML, les saisies utilisateur et les réponses JSON, toutes les dates sont affichées au format `JJ/MM/AAAA`. Les conversions sont mutualisées dans `www/dates.js` et `DB/dates.py`.
+
+Le stockage SQLite conserve le format `AAAA-MM-JJ` afin de préserver les tris et les fonctions de date SQL. Les routes Flask convertissent les dates reçues vers ce format de stockage.
+
+&nbsp;
+
+---
+
 ## Règles suivantes
 
 *(à compléter au fur et à mesure)*
