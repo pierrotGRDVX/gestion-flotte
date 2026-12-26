@@ -1,6 +1,7 @@
 class vehiculesDTO:
 
     def __init__(self,categorie = "", immat = "", date = "", cout_inter = "", prix_litre = "", volume = "", kilometrage = "", id_type_inter = "", nom_intervention = "", observation = "", id_inter = "", intitule = "", marque = "", date_mec = "", num_serie = "", ptac = "", ptra = "", kilometrage_achat = "", prix_achat = "", etat = "", modele = "", id_modele = "", cylindree = "", puissance = "", nbr_place = "", date_ct = "", resultat_ct = "", nbr_etat = 0, energie = "", distance_totale = 0, distance_annee = 0, distance_mois = 0, litres_total = 0, litres_annee = 0, litres_mois = 0, distance_moyenne_annee = 0, distance_moyenne_mois = 0):
+        self.categorie = categorie
         self.immat = immat
         self.marque = marque
         self.modele = modele
