@@ -49,6 +49,22 @@ fetch('/liste/modele')
         console.error('Erreur lors du chargement de la liste des modeles :', error);
     });
 
+fetch('/liste/proprietaire')
+    .then(response => response.json())
+    .then(data => {
+        console.log("liste des proprietaires", data);
+        const slt = document.getElementById("slt_proprio");
+        data.forEach(items => {
+            const option = document.createElement("option");
+            option.value = items.id_proprio;
+            option.textContent = items.prenom_proprio + " " + items.nom_proprio;
+            slt.appendChild(option);
+        });
+    })
+    .catch(error => {
+        console.error('Erreur lors du chargement de la liste des proprietaires :', error);
+    });
+
 fetch('/liste/energie')
     .then(response => response.json())
     .then(data => {
@@ -155,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = {
             immat: document.getElementById('ipt_immatriculation').value,
             date_mec: dateMec,
-            id_proprio: null,
+            id_proprio: document.getElementById('slt_proprio').value === '--S\u00e9lectionner--' ? null : parseInt(document.getElementById('slt_proprio').value),
             id_modele: null,
             num_serie: null,
             ptac: null,

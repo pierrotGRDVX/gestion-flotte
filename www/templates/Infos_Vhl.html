@@ -26,9 +26,9 @@
 
             <!onglet 1 : carte d'identité du véhicule>
             <div id="tab_identite" class="tab-content">
-                <!box contenant les informations presentes sur le certificat d'Immatriculation>
+                <!box 1 : carte grise>
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Caractérsitiques techniques:</h1>
+                    <h1 id="tag_titre_categorie">Carte grise:</h1>
                     <div class="fixed-grid has-2-cols">
                         <div class="grid">     
                             <div class="cell">
@@ -37,8 +37,13 @@
                                     <input class="has-fixed-size input" id="ipt_immatriculation" type="text" readonly placeholder="XX-000-XX" rows="1"/>       
                                 </div>
                             </div>
-                            <div class="cell"></div>
-                            <div class="cell is-row-start-2">
+                            <div class="cell">
+                                <div class="field">
+                                    <div class="label">Carte grise:</div>
+                                    <input class="has-fixed-size input" id="ipt_carte_grise" type="text" readonly placeholder="Carte grise (PDF)" rows="1"/>
+                                </div>
+                            </div>
+                            <div class="cell is-row-start-3">
                                 <div class="field">
                                     <div class="label">Marque:</div>
                                     <input class="has-fixed-size input" id="ipt_marque" type="text" readonly placeholder="Marque" rows="1"/> 
@@ -62,19 +67,19 @@
                                     <input class="has-fixed-size input" id="ipt_energie" type="text" readonly placeholder="" rows="1">  
                                 </div>
                             </div>
-                        </div>
-                        <div class="cell is-col-span-2">
-                            <div class="field">
-                                <div class="label">Catégorie:</div>
-                                <input class="has-fixed-size input" id="ipt_categorie" type="text" readonly placeholder="" rows="1">
+                            <div class="cell is-col-span-2">
+                                <div class="field">
+                                    <div class="label">Catégorie:</div>
+                                    <input class="has-fixed-size input" id="ipt_categorie" type="text" readonly placeholder="" rows="1">
+                                </div>
                             </div>
                         </div>
                     </div>
-                    
                 </div>
-                <! box contenant les informations sur l'état du véhicule à l'acquisition>
+
+                <!box 2 : infos a l'achat du vehicule>
                 <div class="box">
-                    <h1 id="tag_titre_categorie">Etat actuel:</h1>
+                    <h1 id="tag_titre_categorie">Infos à l'achat du véhicule:</h1>
                     <div class="fixed-grid has-2-cols">
                         <div class="grid">
                             <div class="cell">
@@ -92,7 +97,7 @@
                             </div>
                             <div class="cell">
                                 <div class="field">
-                                    <div class="label">Kilomètrage:</div>
+                                    <div class="label">Kilométrage:</div>
                                     <div class="control">
                                         <input class="input" id="ipt_kilometrage" type="text" readonly placeholder="Kilometrage">
                                     </div>    
@@ -114,6 +119,17 @@
                                     </div>    
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!box 3 : lier le vehicule a une personne>
+                <div class="box">
+                    <h1 id="tag_titre_categorie">Lier le véhicule à une personne:</h1>
+                    <div class="field">
+                        <div class="label">Propriétaire:</div>
+                        <div class="control">
+                            <input class="input" id="ipt_proprio" type="text" readonly placeholder="Propriétaire">
                         </div>
                     </div>
                 </div>

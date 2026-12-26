@@ -92,6 +92,9 @@ class vehiculeDAO:
             return None
         return vehiculesDTO(
             immat = row["immat"],
+            id_proprio = row["id_proprio"],
+            nom_proprio = row["nom_proprio"],
+            prenom_proprio = row["prenom_proprio"],
             date_mec = row["date_mec"],
             num_serie = row["num_serie"],
             ptac = row["ptac"],
