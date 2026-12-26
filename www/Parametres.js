@@ -13,6 +13,28 @@ async function chargerLogoEntreprise() {
     }
 }
 
+async function chargerInformationsEntreprise() {
+    try {
+        const reponse = await fetch('/api/parametres/informationsEntreprise');
+        const resultat = await reponse.json();
+        if (resultat.status !== 'success') return;
+        const champs = {
+            nom: 'ipt_nom_entreprise',
+            devise: 'slt_devise_entreprise',
+            telephone: 'ipt_telephone_entreprise',
+            email: 'ipt_email_entreprise',
+            rue: 'ipt_rue_entreprise',
+            ville: 'ipt_ville_entreprise',
+            code_postal: 'ipt_code_postal_entreprise'
+        };
+        for (const [champ, id] of Object.entries(champs)) {
+            document.getElementById(id).value = resultat.donnees[champ] || (champ === 'devise' ? 'EUR' : '');
+        }
+    } catch (error) {
+        console.error('Erreur lors du chargement des informations de l’entreprise :', error);
+    }
+}
+
 
 // 2. LECTEURS D'ÉVÈNEMENT HTML
 
@@ -35,6 +57,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.getElementById('btn_televerser_logo').addEventListener('click', televerserLogoEntreprise);
+
+    document.getElementById('tag_formulaire_entreprise').addEventListener('submit', (event) => {
+        event.preventDefault();
+        enregistrerInformationsEntreprise();
+    });
 
     //lecture du bouton remise a zero de la base de donnees
     document.getElementById("btn_reset").addEventListener('click', async () => {
@@ -109,6 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     //chargement initial
     chargerTables();
+    chargerInformationsEntreprise();
     chargerLogoEntreprise();
 });
 
@@ -160,7 +188,48 @@ function validerFichierLogo(fichier) {
     return true;
 }
 
+function validerInformationsEntreprise(donnees) {
+    if (donnees.telephone && !/^\+?[0-9 .()\/-]{5,20}$/.test(donnees.telephone)) {
+        afficherMessageParametres('Veuillez saisir un numéro de téléphone valide.', false);
+        return false;
+    }
+    if (donnees.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(donnees.email)) {
+        afficherMessageParametres('Veuillez saisir une adresse mail valide.', false);
+        return false;
+    }
+    return true;
+}
+
 // 5. ENVOI DES DONNÉES UTILISATEUR
+
+async function enregistrerInformationsEntreprise() {
+    const donnees = {
+        nom: document.getElementById('ipt_nom_entreprise').value.trim(),
+        devise: document.getElementById('slt_devise_entreprise').value,
+        telephone: document.getElementById('ipt_telephone_entreprise').value.trim(),
+        email: document.getElementById('ipt_email_entreprise').value.trim(),
+        rue: document.getElementById('ipt_rue_entreprise').value.trim(),
+        ville: document.getElementById('ipt_ville_entreprise').value.trim(),
+        code_postal: document.getElementById('ipt_code_postal_entreprise').value.trim()
+    };
+    if (!validerInformationsEntreprise(donnees)) return;
+
+    const bouton = document.getElementById('btn_enregistrer_entreprise');
+    bouton.disabled = true;
+    try {
+        const reponse = await fetch('/api/parametres/informationsEntreprise', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(donnees)
+        });
+        await afficherMessage(reponse);
+    } catch (error) {
+        console.error('Erreur lors de l’enregistrement des informations de l’entreprise :', error);
+        afficherMessageParametres('Les informations de l’entreprise n’ont pas pu être enregistrées.', false);
+    } finally {
+        bouton.disabled = false;
+    }
+}
 
 async function televerserLogoEntreprise() {
     const champFichier = document.getElementById('ipt_logo_entreprise');

@@ -1,6 +1,8 @@
+import csv
+import re
 from pathlib import Path
 
-from flask import jsonify, request, Response, Blueprint, current_app, url_for
+from flask import jsonify, request, Response, Blueprint, current_app, url_for, abort, send_file
 from DB.bdd_dao import baseDeDonneesDAO
 from DB.vehicules_dao import vehiculeDAO
 from DB.db import get_db, close_db
@@ -9,13 +11,79 @@ parametres_bp = Blueprint("parametres", __name__)
 
 TAILLE_MAX_LOGO = 2 * 1024 * 1024
 FORMATS_LOGO = ('png', 'jpg', 'webp')
+TYPES_MIME_LOGO = {'png': 'image/png', 'jpg': 'image/jpeg', 'webp': 'image/webp'}
+CHAMPS_ENTREPRISE = ('nom', 'devise', 'telephone', 'email', 'rue', 'ville', 'code_postal')
+DEVISES_ENTREPRISE = ('EUR', 'USD', 'GBP', 'CHF', 'CAD')
+LIMITES_CHAMPS_ENTREPRISE = {
+    'nom': 100,
+    'devise': 3,
+    'telephone': 20,
+    'email': 254,
+    'rue': 150,
+    'ville': 100,
+    'code_postal': 10
+}
+
+
+def dossierDocumentsEntreprise():
+    return Path(current_app.config.get(
+        'ENTREPRISE_DOCUMENTS_FOLDER',
+        Path(current_app.root_path) / 'documents' / 'entreprise'
+    ))
 
 
 def dossierLogoEntreprise():
-    return Path(current_app.config.get(
-        'LOGO_UPLOAD_FOLDER',
-        Path(current_app.static_folder) / 'images'
-    ))
+    return dossierDocumentsEntreprise()
+
+
+def dossierAncienLogoEntreprise():
+    return Path(current_app.static_folder) / 'images'
+
+
+def cheminInformationsEntreprise():
+    return dossierDocumentsEntreprise() / 'entreprise.csv'
+
+
+def informationsEntrepriseVides():
+    donnees = {champ: '' for champ in CHAMPS_ENTREPRISE}
+    donnees['devise'] = 'EUR'
+    return donnees
+
+
+def lireInformationsEntreprise():
+    donnees = informationsEntrepriseVides()
+    chemin = cheminInformationsEntreprise()
+    if not chemin.is_file():
+        return donnees
+    with chemin.open('r', encoding='utf-8-sig', newline='') as fichier:
+        ligne = next(csv.DictReader(fichier), None)
+    if ligne:
+        for champ in CHAMPS_ENTREPRISE:
+            donnees[champ] = ligne.get(champ) or ''
+    if not donnees['devise']:
+        donnees['devise'] = 'EUR'
+    return donnees
+
+
+def validerInformationsEntreprise(donnees):
+    for champ, limite in LIMITES_CHAMPS_ENTREPRISE.items():
+        if len(donnees[champ]) > limite:
+            return 'Une ou plusieurs informations sont trop longues.'
+    if donnees['devise'] not in DEVISES_ENTREPRISE:
+        return 'La devise choisie est invalide.'
+    if donnees['telephone'] and not re.fullmatch(r'\+?[0-9 .()/-]{5,20}', donnees['telephone']):
+        return 'Le numéro de téléphone est invalide.'
+    if donnees['email'] and not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', donnees['email']):
+        return 'L’adresse mail est invalide.'
+    return None
+
+
+def trouverLogoEntreprise():
+    for dossier in (dossierLogoEntreprise(), dossierAncienLogoEntreprise()):
+        for extension in FORMATS_LOGO:
+            if (dossier / f'logo_entreprise.{extension}').is_file():
+                return extension
+    return None
 
 
 def detecterFormatLogo(contenu):
@@ -29,16 +97,77 @@ def detecterFormatLogo(contenu):
 
 
 def urlLogoEntreprise(extension):
-    return url_for('static', filename=f'images/logo_entreprise.{extension}')
+    return url_for('parametres.contenuLogoEntreprise', extension=extension)
+
+
+@parametres_bp.route("/api/parametres/logoEntreprise/<extension>")
+def contenuLogoEntreprise(extension):
+    if extension not in FORMATS_LOGO:
+        abort(404)
+    for dossier in (dossierLogoEntreprise(), dossierAncienLogoEntreprise()):
+        chemin = dossier / f'logo_entreprise.{extension}'
+        if chemin.is_file():
+            return send_file(chemin, mimetype=TYPES_MIME_LOGO[extension], max_age=0)
+    abort(404)
 
 
 @parametres_bp.route("/api/parametres/logoEntreprise")
 def obtenirLogoEntreprise():
-    dossier = dossierLogoEntreprise()
-    for extension in FORMATS_LOGO:
-        if (dossier / f'logo_entreprise.{extension}').is_file():
-            return jsonify({"status": "success", "url": urlLogoEntreprise(extension)})
+    extension = trouverLogoEntreprise()
+    if extension:
+        return jsonify({"status": "success", "url": urlLogoEntreprise(extension)})
     return jsonify({"status": "success", "url": None})
+
+
+@parametres_bp.route("/api/parametres/informationsEntreprise")
+def obtenirInformationsEntreprise():
+    try:
+        return jsonify({"status": "success", "donnees": lireInformationsEntreprise()})
+    except (OSError, UnicodeError, csv.Error):
+        return jsonify({"status": "error", "message": "Les informations de l’entreprise n’ont pas pu être lues."}), 500
+
+
+@parametres_bp.route("/api/parametres/informationsEntreprise", methods=['POST'])
+def enregistrerInformationsEntreprise():
+    donneesRecues = request.get_json(silent=True)
+    if not isinstance(donneesRecues, dict):
+        return jsonify({"status": "error", "message": "Les informations reçues sont invalides."}), 400
+
+    donnees = informationsEntrepriseVides()
+    for champ in CHAMPS_ENTREPRISE:
+        valeur = donneesRecues.get(champ, donnees[champ])
+        if valeur is None:
+            valeur = ''
+        if not isinstance(valeur, str):
+            return jsonify({"status": "error", "message": "Les informations doivent être des textes."}), 400
+        donnees[champ] = valeur.strip()
+
+    erreur = validerInformationsEntreprise(donnees)
+    if erreur:
+        return jsonify({"status": "error", "message": erreur}), 400
+
+    dossier = dossierDocumentsEntreprise()
+    chemin = cheminInformationsEntreprise()
+    temporaire = dossier / '.entreprise.csv.tmp'
+    try:
+        dossier.mkdir(parents=True, exist_ok=True)
+        with temporaire.open('w', encoding='utf-8-sig', newline='') as fichier:
+            writer = csv.DictWriter(fichier, fieldnames=CHAMPS_ENTREPRISE)
+            writer.writeheader()
+            writer.writerow(donnees)
+        temporaire.replace(chemin)
+    except (OSError, csv.Error):
+        try:
+            temporaire.unlink(missing_ok=True)
+        except OSError:
+            pass
+        return jsonify({"status": "error", "message": "Les informations de l’entreprise n’ont pas pu être enregistrées."}), 500
+
+    return jsonify({
+        "status": "success",
+        "message": "Informations de l’entreprise enregistrées avec succès.",
+        "donnees": donnees
+    })
 
 
 @parametres_bp.route("/api/parametres/logoEntreprise", methods=['POST'])
@@ -73,6 +202,8 @@ def televerserLogoEntreprise():
     for autreExtension in FORMATS_LOGO:
         if autreExtension != extension:
             (dossier / f'logo_entreprise.{autreExtension}').unlink(missing_ok=True)
+    for ancienneExtension in FORMATS_LOGO:
+        (dossierAncienLogoEntreprise() / f'logo_entreprise.{ancienneExtension}').unlink(missing_ok=True)
     return jsonify({
         "status": "success",
         "message": "Logo de l’entreprise téléversé avec succès.",

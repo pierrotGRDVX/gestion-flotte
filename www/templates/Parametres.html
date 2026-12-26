@@ -68,40 +68,81 @@
                     <span class="icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
                     <span>Téléverser dans le système</span>
                 </button>
-                <p class="help">Taille maximale : 2 Mo. Formats acceptés : PNG, JPEG ou WebP.</p>
+                <p class="help">Taille maximale : 2 Mo. Formats acceptés : PNG, JPEG ou WebP. Dossier : documents/entreprise/.</p>
             </div>
             <div class="image mt-4" id="tag_conteneur_apercu_logo" hidden>
                 <img id="tag_apercu_logo_entreprise" alt="Aperçu du logo de l'entreprise">
             </div>
         </div>
 
-        <div class="box">
-            <h2 class="title is-4">Nom de l'entreprise</h2>
-            <div class="field">
-                <label class="label" for="ipt_nom_entreprise">Nom</label>
-                <div class="control">
-                    <input class="input" id="ipt_nom_entreprise" type="text" maxlength="100" placeholder="Saisir le nom de l'entreprise">
-                </div>
-            </div>
-        </div>
-
-        <div class="box">
-            <h2 class="title is-4">Devise de l'entreprise</h2>
-            <div class="field">
-                <label class="label" for="slt_devise_entreprise">Devise</label>
-                <div class="control">
-                    <div class="select" id="tag_champ_devise_entreprise">
-                        <select id="slt_devise_entreprise">
-                            <option value="EUR" selected>Euro (EUR — €)</option>
-                            <option value="USD">Dollar américain (USD — $)</option>
-                            <option value="GBP">Livre sterling (GBP — £)</option>
-                            <option value="CHF">Franc suisse (CHF)</option>
-                            <option value="CAD">Dollar canadien (CAD — $)</option>
-                        </select>
+        <form id="tag_formulaire_entreprise">
+            <div class="box">
+                <h2 class="title is-4">Nom de l'entreprise</h2>
+                <div class="field">
+                    <label class="label" for="ipt_nom_entreprise">Nom</label>
+                    <div class="control">
+                        <input class="input" id="ipt_nom_entreprise" type="text" maxlength="100" autocomplete="organization" placeholder="Saisir le nom de l'entreprise">
                     </div>
                 </div>
             </div>
-        </div>
+
+            <div class="box">
+                <h2 class="title is-4">Devise de l'entreprise</h2>
+                <div class="field">
+                    <label class="label" for="slt_devise_entreprise">Devise</label>
+                    <div class="control">
+                        <div class="select" id="tag_champ_devise_entreprise">
+                            <select id="slt_devise_entreprise">
+                                <option value="EUR" selected>Euro (EUR — €)</option>
+                                <option value="USD">Dollar américain (USD — $)</option>
+                                <option value="GBP">Livre sterling (GBP — £)</option>
+                                <option value="CHF">Franc suisse (CHF)</option>
+                                <option value="CAD">Dollar canadien (CAD — $)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <h2 class="title is-4">Coordonnées de l'entreprise</h2>
+                <div class="field">
+                    <label class="label" for="ipt_telephone_entreprise">Numéro de téléphone</label>
+                    <div class="control">
+                        <input class="input" id="ipt_telephone_entreprise" type="tel" maxlength="20" autocomplete="tel" placeholder="06 12 34 56 78">
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label" for="ipt_email_entreprise">Adresse mail</label>
+                    <div class="control">
+                        <input class="input" id="ipt_email_entreprise" type="email" maxlength="254" autocomplete="email" placeholder="contact@entreprise.fr">
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label" for="ipt_rue_entreprise">Nom de la rue</label>
+                    <div class="control">
+                        <input class="input" id="ipt_rue_entreprise" type="text" maxlength="150" autocomplete="address-line1" placeholder="Saisir le nom de la rue">
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label" for="ipt_ville_entreprise">Ville</label>
+                    <div class="control">
+                        <input class="input" id="ipt_ville_entreprise" type="text" maxlength="100" autocomplete="address-level2" placeholder="Saisir la ville">
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label" for="ipt_code_postal_entreprise">Code postal</label>
+                    <div class="control">
+                        <input class="input" id="ipt_code_postal_entreprise" type="text" inputmode="numeric" maxlength="10" autocomplete="postal-code" placeholder="75000">
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <button class="button is-primary" id="btn_enregistrer_entreprise" type="submit">Enregistrer les informations</button>
+                <p class="help">Enregistrement dans documents/entreprise/entreprise.csv.</p>
+            </div>
+        </form>
     </div>
 
     <div id="tag_personnalisation" class="tab-content" role="tabpanel" aria-labelledby="tag_onglet_personnalisation" style="display: none;">
