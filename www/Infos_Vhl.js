@@ -196,6 +196,7 @@ function MAJInput(items){
       document.getElementById('ipt_energie').value = items.energie;
       document.getElementById('ipt_prix').value = items.prix_achat;
       document.getElementById('ipt_categorie').value = items.categorie;
+      document.getElementById('ipt_proprio').value = items.prenom_proprio ? items.prenom_proprio + " " + items.nom_proprio : "";
       const tag_fld_etat = document.getElementById('tag_fld_etat')
       tag_fld_etat.innerHTML = "";
       const conteneurHTML = document.createElement("button");
