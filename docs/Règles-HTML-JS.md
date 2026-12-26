@@ -12,7 +12,7 @@ Dans chaque page HTML (`www/templates/`) et chaque script JavaScript (`www/`), *
 | :---- | :---- | :---- |
 | `btn_` | bouton (`<button>`, `<a class="button">`) | `btn_enregistrer`, `btn_reset` |
 | `tab_` | table et son contenu (`<table>`, `<tbody>`) | `tab_vehicule`, `tab_body_pleins` |
-| `tag_` | tout autre élément HTML générique (`<div>`, `<h1>`, `<p>`, `<section>`, `<canvas>`, popup/modal…) | `tag_titre_categorie`, `tag_pup_marque`, `tag_en_tete` |
+| `tag_` | tout autre élément HTML générique (`<div>`, `<h1>`, `<p>`, `<section>`, `<canvas>`, popup/modal…) | `tag_titre_carte_grise`, `tag_pup_marque`, `tag_en_tete` |
 | `ipt_` | champ de saisie (`<input>`, y compris `type="file"`) | `ipt_nom`, `ipt_file_csv` |
 | `txa_` | zone de texte (`<textarea>`, ou `<input>` stylé en textarea) | `txa_cout`, `txa_observation_ct` |
 | `slt_` | liste déroulante (`<select>`) | `slt_marque`, `slt_table_import` |
@@ -52,10 +52,10 @@ Chaque script JavaScript du dossier `www/` doit être organisé en **6 parties, 
 
 ## 3. Titre de chaque box
 
-Le titre de chaque `box` du projet doit porter l'attribut `id="tag_titre_categorie"` :
+Le titre de chaque `box` du projet doit être un `h2` portant les classes `title is-4 tag_titre_categorie`. La classe commune `tag_titre_categorie` centralise le style dans `www/voiture.css` :
 
 ```html
-<h1 id="tag_titre_categorie">Titre de la box</h1>
+<h2 class="title is-4 tag_titre_categorie">Titre de la box</h2>
 ```
 
 &nbsp;
