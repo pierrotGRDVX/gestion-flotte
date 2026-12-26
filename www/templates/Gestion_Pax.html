@@ -1,37 +1,34 @@
 {% extends 'base.html' %}
 
 {% block content %}
-        <!barre lateral>
-            <div class="sidebar">
-                <aside class="menu">
-                    <div class="field">
-                        <div  class="button"><a href="pageAjoutPax">Ajouter</a></div>
-                    </div>
-                </aside>
-            </div>
-        <!Contenue princial>
-            <div class="contenue-central">
+<div class="sidebar">
+    <aside class="menu">
+        <div class="field">
+            <div class="label">Ajouter un propriétaire</div>
+            <a class="button btn_sidebar" id="btn_ajouter_pax" href="/pageAjoutPax">Ajouter</a>
+        </div>
+    </aside>
+</div>
 
-                <!Table des differentes véhicules enregistrées dans la base de données> 
-                <div class="box">
-                    <table class="table is-hoverable is-striped">
-                        <thead>
-                            <tr>
-                                <th><abbr>ID</abbr></th>
-                                <th><abbr>Nom</abbr></th>
-                                <th><abbr>Prénom</abbr></th>
-                                <th><abbr>Téléphone</abbr></th>
-                            </tr>
-                        </thead>
+<div class="contenue-central">
+    <div class="box">
+        <h1 class="tag_titre_categorie">Liste des propriétaires</h1>
+        <p id="tag_erreur_chargement" class="has-text-danger is-hidden"></p>
+        <p id="tag_liste_vide" class="is-hidden">Aucun propriétaire enregistré.</p>
+        <table class="table is-hoverable is-striped is-fullwidth" id="tab_personnel">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Téléphone</th>
+                    <th>E-mail</th>
+                </tr>
+            </thead>
+            <tbody id="tab_liste_pax"></tbody>
+        </table>
+    </div>
+</div>
 
-                        <!apparait ici la liste des vehicule recu depuis le java script>
-                        <tbody id="tab_liste_vhl"></tbody>
-                        </tbody>    
-                    </table>
-                </div>
-
-            </div>
-            <script src="Gestion_Pax.js" defer></script>
-
-
+<script src="Gestion_Pax.js" defer></script>
 {% endblock %}

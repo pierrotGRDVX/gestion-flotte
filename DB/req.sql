@@ -62,9 +62,9 @@ liste_adresse = SELECT ville.nom_ville, ville.code_postal, adresse.id_adresse, a
 
 supprimer_adresse = DELETE FROM adresse WHERE id_adresse = ?;
 
-insert_pax = INSERT INTO proprietaire(nom_proprio, prenom_proprio,date_naissance, sexe , email_proprio, id_adresse_proprio,num_permis) VALUES (?,?,?,?,?,?,?);
+insert_pax = INSERT INTO proprietaire(nom_proprio, prenom_proprio, date_naissance, lieu_naissance, sexe, email_proprio, telephone_proprio, id_adresse_proprio, num_permis) VALUES (?,?,?,?,?,?,?,?,?);
 
-liste_pax = SELECT proprietaire.id_proprio, proprietaire.nom_proprio, proprietaire.prenom_proprio FROM proprietaire;
+liste_pax = SELECT proprietaire.id_proprio, proprietaire.nom_proprio, proprietaire.prenom_proprio, proprietaire.telephone_proprio, proprietaire.email_proprio FROM proprietaire ORDER BY proprietaire.nom_proprio, proprietaire.prenom_proprio;
 
 supprimer_pax = DELETE FROM proprietaire WHERE id_proprio = ?;
 
@@ -72,6 +72,6 @@ insert_permis = INSERT INTO permis(num_permis) VALUES (?);
 
 insert_categorie_permis = INSERT INTO categorie_detenues(num_permis, categorie) VALUES (?,?);
 
-info_pax = SELECT proprietaire.id_proprio, proprietaire.nom_proprio, proprietaire.prenom_proprio, proprietaire.date_naissance, proprietaire.sexe, proprietaire.email_proprio, proprietaire.num_permis, adresse.num_rue, adresse.rue, adresse.complement, ville.nom_ville, ville.code_postal FROM proprietaire LEFT JOIN adresse ON proprietaire.id_adresse_proprio = adresse.id_adresse LEFT JOIN ville ON adresse.id_ville = ville.id_ville WHERE proprietaire.id_proprio = ?;
+info_pax = SELECT proprietaire.id_proprio, proprietaire.nom_proprio, proprietaire.prenom_proprio, proprietaire.date_naissance, proprietaire.lieu_naissance, proprietaire.sexe, proprietaire.email_proprio, proprietaire.telephone_proprio, proprietaire.num_permis, adresse.num_rue, adresse.rue, adresse.complement, ville.nom_ville, ville.code_postal FROM proprietaire LEFT JOIN adresse ON proprietaire.id_adresse_proprio = adresse.id_adresse LEFT JOIN ville ON adresse.id_ville = ville.id_ville WHERE proprietaire.id_proprio = ?;
 
-liste_categorie_pax = SELECT categorie FROM categorie_detenues WHERE num_permis = ?;
+liste_categorie_pax = SELECT categorie FROM categorie_detenues WHERE num_permis = ? ORDER BY categorie;

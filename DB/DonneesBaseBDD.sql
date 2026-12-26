@@ -111,12 +111,12 @@ INSERT INTO modele (id_modele, modele, marque, categorie, cylindree, puissance, 
 (12, 'Yaris', 'Toyota', 'B', 1.5, 116, 5),
 (13, 'Twingo', 'Renault', 'B', 1.0, 92, 4),
 (14, 'Partner', 'Peugeot', 'B', 1.6, 120, 2);
-INSERT INTO proprietaire (id_proprio, nom_proprio, prenom_proprio, date_naissance, sexe, email_proprio, id_adresse_proprio, num_permis) VALUES
-(1, 'Dubois', 'Martin', '1985-03-12', 'M', 'martin.dubois@example.fr', 1, 'PERMIS-2020-1111'),
-(2, 'Martin', 'Claire', '1990-07-25', 'F', 'claire.martin@example.fr', 2, 'PERMIS-2018-2222'),
-(3, 'Bernard', 'Thomas', '1978-11-02', 'M', 'thomas.bernard@example.fr', 3, 'PERMIS-2015-3333'),
-(4, 'Petit', 'Julie', '1995-01-18', 'F', 'julie.petit@example.fr', 4, 'PERMIS-2019-4444'),
-(5, 'Durand', 'Nicolas', '1982-09-30', 'M', 'nicolas.durand@example.fr', 5, 'PERMIS-2021-5555');
+INSERT INTO proprietaire (id_proprio, nom_proprio, prenom_proprio, date_naissance, lieu_naissance, sexe, email_proprio, telephone_proprio, id_adresse_proprio, num_permis) VALUES
+(1, 'Dubois', 'Martin', '1985-03-12', 'Paris', 'M', 'martin.dubois@example.fr', '06 01 02 03 04', 1, 'PERMIS-2020-1111'),
+(2, 'Martin', 'Claire', '1990-07-25', 'Lyon', 'F', 'claire.martin@example.fr', '06 11 12 13 14', 2, 'PERMIS-2018-2222'),
+(3, 'Bernard', 'Thomas', '1978-11-02', 'Marseille', 'M', 'thomas.bernard@example.fr', '06 21 22 23 24', 3, 'PERMIS-2015-3333'),
+(4, 'Petit', 'Julie', '1995-01-18', 'Nantes', 'F', 'julie.petit@example.fr', '06 31 32 33 34', 4, 'PERMIS-2019-4444'),
+(5, 'Durand', 'Nicolas', '1982-09-30', 'Bordeaux', 'M', 'nicolas.durand@example.fr', '06 41 42 43 44', 5, 'PERMIS-2021-5555');
 -- ============================================
 -- Vehicules (10 exemples)
 -- ============================================
