@@ -91,3 +91,21 @@ body {
         height: auto;
     }
 
+#tag_contenu_parametres .box {
+    margin-bottom: 1rem;
+}
+
+#tag_champ_devise_entreprise {
+    margin-left: 0;
+}
+
+#tag_conteneur_apercu_logo[hidden] {
+    display: none;
+}
+
+#tag_apercu_logo_entreprise {
+    width: 12rem;
+    height: 12rem;
+    object-fit: contain;
+}
+

@@ -3,58 +3,77 @@
 {% block content %}
     <script src="Parametres.js" defer></script> 
 
-<div class="contenue-central">
-    <!-- box gestion de la base de donnees -->
-    <div class="box">
-        <h1 id="tag_titre_categorie">Gestion de base de données</h1>
-        <div class="fixed-grid has-1-cols">
-            <div class="grid">
-                <div class="cell">
-                    <div class="field">
-                        <div class="label">Remise à zéro de la BDD (efface toutes les données)</div>
-                        <button class="button is-danger" id="btn_reset">RAZ BDD</button>       
+<div class="contenue-central" id="tag_contenu_parametres">
+    <div class="tabs is-boxed is-centered" id="tag_onglets_parametres">
+        <ul role="tablist" aria-label="Catégories de paramètres">
+            <li class="is-active" data-tab="tag_parametres_generaux" role="presentation">
+                <a href="#tag_parametres_generaux" id="tag_onglet_general" role="tab" aria-selected="true" aria-controls="tag_parametres_generaux">
+                    <span class="icon"><i class="fa-solid fa-gears"></i></span>
+                    <span>Paramètres généraux</span>
+                </a>
+            </li>
+            <li data-tab="tag_entreprise" role="presentation">
+                <a href="#tag_entreprise" id="tag_onglet_entreprise" role="tab" aria-selected="false" aria-controls="tag_entreprise">
+                    <span class="icon"><i class="fa-solid fa-building"></i></span>
+                    <span>Entreprise</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div id="tag_parametres_generaux" class="tab-content" role="tabpanel" aria-labelledby="tag_onglet_general">
+        <!-- box gestion de la base de donnees -->
+        <div class="box">
+            <h1 id="tag_titre_categorie">Gestion de base de données</h1>
+            <div class="fixed-grid has-1-cols">
+                <div class="grid">
+                    <div class="cell">
+                        <div class="field">
+                            <div class="label">Remise à zéro de la BDD (efface toutes les données)</div>
+                            <button class="button is-danger" id="btn_reset">RAZ BDD</button>
+                        </div>
                     </div>
-                </div>
-                <div class="cell">
-                    <div class="field">
-                        <div class="label">Insertion des données d'essai (DonneesBaseBDD.sql)</div>
-                        <button class="button is-primary" id="btn_insert_donnees">Insérer les données factices</button>     
+                    <div class="cell">
+                        <div class="field">
+                            <div class="label">Insertion des données d'essai (DonneesBaseBDD.sql)</div>
+                            <button class="button is-primary" id="btn_insert_donnees">Insérer les données factices</button>
+                        </div>
                     </div>
-                </div>
-                <div class="cell">
-                    <div class="field">
-                        <div class="label">Export CSV d'une table</div>
-                        <div class="field-body">
-                            <div class="field">
-                                <div class="control">
-                                    <div class="select">
-                                        <select id="slt_table_export"></select>
+                    <div class="cell">
+                        <div class="field">
+                            <div class="label">Export CSV d'une table</div>
+                            <div class="field-body">
+                                <div class="field">
+                                    <div class="control">
+                                        <div class="select">
+                                            <select id="slt_table_export"></select>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="field">
-                                <div class="control">
-                                    <button class="button is-primary" id="btn_export_csv">Exporter en CSV</button>
+                                <div class="field">
+                                    <div class="control">
+                                        <button class="button is-primary" id="btn_export_csv">Exporter en CSV</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="cell">
-                    <div class="field">
-                        <div class="label">Import CSV dans une table (ajoute les lignes du fichier)</div>
-                        <div class="field-body">
-                            <div class="field">
-                                <div class="control">
-                                    <div class="select">
-                                        <select id="slt_table_import"></select>
+                    <div class="cell">
+                        <div class="field">
+                            <div class="label">Import CSV dans une table (ajoute les lignes du fichier)</div>
+                            <div class="field-body">
+                                <div class="field">
+                                    <div class="control">
+                                        <div class="select">
+                                            <select id="slt_table_import"></select>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="field">
-                                <div class="control">
-                                    <input class="file-input" type="file" id="ipt_file_csv" accept=".csv">
-                                    <button class="button is-primary" id="btn_import_csv">Choisir un fichier CSV</button>
+                                <div class="field">
+                                    <div class="control">
+                                        <input class="file-input" type="file" id="ipt_file_csv" accept=".csv">
+                                        <button class="button is-primary" id="btn_import_csv">Choisir un fichier CSV</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -62,23 +81,79 @@
                 </div>
             </div>
         </div>
+
+        <!-- box personnalisation (a venir) -->
+        <div class="box">
+            <h1 id="tag_titre_categorie">Personnalisation</h1>
+            <p>La personnalisation graphique de la plateforme arrivera prochainement.</p>
+        </div>
+
+        <!-- box configuration : categories du code de la route -->
+        <div class="box">
+            <h1 id="tag_titre_categorie">Configuration : catégories du code de la route</h1>
+            <div class="field">
+                <div class="label">Choix du jeu de catégories (remplace la liste actuelle)</div>
+                <div class="buttons">
+                    <button class="button is-primary" id="btn_cat_route" title="Remplace la liste actuelle par les 12 catégories du permis français : AM, A1, A2, A, B, BE, C1, C, CE, D1, D, DE.">Conforme code de la route</button>
+                    <button class="button is-primary" id="btn_cat_simplifie" title="Remplace la liste actuelle par une vue simplifiée de flotte : Moto, VL (véhicule léger), PL (poids lourd), TC (transport en commun).">Catégories simplifiées</button>
+                    <button class="button is-primary" id="btn_cat_autre" title="Vous permet de définir vous-même vos catégories : saisissez-les dans la boîte de dialogue, séparées par des virgules.">Autre (saisie manuelle)</button>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- box personnalisation (a venir) -->
-    <div class="box">
-        <h1 id="tag_titre_categorie">Personnalisation</h1>
-        <p>La personnalisation graphique de la plateforme arrivera prochainement.</p>
-    </div>
+    <div id="tag_entreprise" class="tab-content" role="tabpanel" aria-labelledby="tag_onglet_entreprise" style="display: none;">
+        <div class="box">
+            <h2 class="title is-4">Logo de l'entreprise</h2>
+            <div class="field">
+                <div class="file has-name is-fullwidth">
+                    <label class="file-label">
+                        <input class="file-input" type="file" id="ipt_logo_entreprise" accept="image/png,image/jpeg,image/webp">
+                        <span class="file-cta">
+                            <span class="file-icon"><i class="fa-solid fa-upload"></i></span>
+                            <span class="file-label">Choisir une image</span>
+                        </span>
+                        <span class="file-name" id="tag_nom_fichier_logo">Aucun fichier sélectionné</span>
+                    </label>
+                </div>
+            </div>
+            <div class="field">
+                <button class="button is-primary" id="btn_televerser_logo" type="button">
+                    <span class="icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                    <span>Téléverser dans le système</span>
+                </button>
+                <p class="help">Taille maximale : 2 Mo. Formats acceptés : PNG, JPEG ou WebP.</p>
+            </div>
+            <div class="image mt-4" id="tag_conteneur_apercu_logo" hidden>
+                <img id="tag_apercu_logo_entreprise" alt="Aperçu du logo de l'entreprise">
+            </div>
+        </div>
 
-    <!-- box configuration : categories du code de la route -->
-    <div class="box">
-        <h1 id="tag_titre_categorie">Configuration : catégories du code de la route</h1>
-        <div class="field">
-            <div class="label">Choix du jeu de catégories (remplace la liste actuelle)</div>
-            <div class="buttons">
-                <button class="button is-primary" id="btn_cat_route" title="Remplace la liste actuelle par les 12 catégories du permis français : AM, A1, A2, A, B, BE, C1, C, CE, D1, D, DE.">Conforme code de la route</button>
-                <button class="button is-primary" id="btn_cat_simplifie" title="Remplace la liste actuelle par une vue simplifiée de flotte : Moto, VL (véhicule léger), PL (poids lourd), TC (transport en commun).">Catégories simplifiées</button>
-                <button class="button is-primary" id="btn_cat_autre" title="Vous permet de définir vous-même vos catégories : saisissez-les dans la boîte de dialogue, séparées par des virgules.">Autre (saisie manuelle)</button>
+        <div class="box">
+            <h2 class="title is-4">Nom de l'entreprise</h2>
+            <div class="field">
+                <label class="label" for="ipt_nom_entreprise">Nom</label>
+                <div class="control">
+                    <input class="input" id="ipt_nom_entreprise" type="text" maxlength="100" placeholder="Saisir le nom de l'entreprise">
+                </div>
+            </div>
+        </div>
+
+        <div class="box">
+            <h2 class="title is-4">Devise de l'entreprise</h2>
+            <div class="field">
+                <label class="label" for="slt_devise_entreprise">Devise</label>
+                <div class="control">
+                    <div class="select" id="tag_champ_devise_entreprise">
+                        <select id="slt_devise_entreprise">
+                            <option value="EUR" selected>Euro (EUR — €)</option>
+                            <option value="USD">Dollar américain (USD — $)</option>
+                            <option value="GBP">Livre sterling (GBP — £)</option>
+                            <option value="CHF">Franc suisse (CHF)</option>
+                            <option value="CAD">Dollar canadien (CAD — $)</option>
+                        </select>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

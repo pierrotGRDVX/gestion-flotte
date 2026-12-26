@@ -1,6 +1,18 @@
 
 // 1. FETCH
 
+async function chargerLogoEntreprise() {
+    try {
+        const reponse = await fetch('/api/parametres/logoEntreprise');
+        const donnees = await reponse.json();
+        if (donnees.status === 'success' && donnees.url) {
+            afficherApercuLogo(donnees.url + '?t=' + Date.now(), 'Logo actuellement enregistré');
+        }
+    } catch (error) {
+        console.error('Erreur lors du chargement du logo :', error);
+    }
+}
+
 
 // 2. LECTEURS D'ÉVÈNEMENT HTML
 
@@ -10,6 +22,19 @@ document.addEventListener('DOMContentLoaded', () => {
     //titre et sous-titre de la page
     document.getElementById("tag_base_title").textContent = "Paramètres";
     document.getElementById("tag_base_subtitle").textContent = "Administration de la plateforme";
+
+    document.querySelectorAll('#tag_onglets_parametres li[data-tab]').forEach((onglet) => {
+        onglet.addEventListener('click', (event) => {
+            event.preventDefault();
+            changerOngletParametres(onglet);
+        });
+    });
+
+    document.getElementById('ipt_logo_entreprise').addEventListener('change', (event) => {
+        afficherLogoEntreprise(event.target.files[0]);
+    });
+
+    document.getElementById('btn_televerser_logo').addEventListener('click', televerserLogoEntreprise);
 
     //lecture du bouton remise a zero de la base de donnees
     document.getElementById("btn_reset").addEventListener('click', async () => {
@@ -84,14 +109,83 @@ document.addEventListener('DOMContentLoaded', () => {
 
     //chargement initial
     chargerTables();
+    chargerLogoEntreprise();
 });
 
 
 // 3. GESTION DES INTERVENTIONS UTILISATEUR
 
+function changerOngletParametres(ongletSelectionne) {
+    document.querySelectorAll('#tag_onglets_parametres li[data-tab]').forEach((onglet) => {
+        const estActif = onglet === ongletSelectionne;
+        onglet.classList.toggle('is-active', estActif);
+        onglet.querySelector('a').setAttribute('aria-selected', String(estActif));
+    });
+
+    document.querySelectorAll('#tag_contenu_parametres > .tab-content').forEach((contenu) => {
+        contenu.style.display = contenu.id === ongletSelectionne.dataset.tab ? 'block' : 'none';
+    });
+}
+
+function afficherLogoEntreprise(fichier) {
+    const conteneurApercu = document.getElementById('tag_conteneur_apercu_logo');
+    const apercu = document.getElementById('tag_apercu_logo_entreprise');
+    const nomFichier = document.getElementById('tag_nom_fichier_logo');
+
+    if (!fichier) {
+        conteneurApercu.hidden = true;
+        apercu.removeAttribute('src');
+        nomFichier.textContent = 'Aucun fichier sélectionné';
+        return;
+    }
+
+    const lecteur = new FileReader();
+    lecteur.onload = () => {
+        afficherApercuLogo(lecteur.result, fichier.name);
+    };
+    lecteur.readAsDataURL(fichier);
+}
+
 // 4. CONTRÔLE DES DONNÉES UTILISATEUR
 
+function validerFichierLogo(fichier) {
+    if (!fichier) {
+        afficherMessageParametres('Veuillez choisir une image de logo.', false);
+        return false;
+    }
+    if (fichier.size > 2 * 1024 * 1024) {
+        afficherMessageParametres('Le logo ne doit pas dépasser 2 Mo.', false);
+        return false;
+    }
+    return true;
+}
+
 // 5. ENVOI DES DONNÉES UTILISATEUR
+
+async function televerserLogoEntreprise() {
+    const champFichier = document.getElementById('ipt_logo_entreprise');
+    const fichier = champFichier.files[0];
+    if (!validerFichierLogo(fichier)) return;
+
+    const bouton = document.getElementById('btn_televerser_logo');
+    const formData = new FormData();
+    formData.append('fichier', fichier);
+    bouton.disabled = true;
+
+    try {
+        const reponse = await fetch('/api/parametres/logoEntreprise', { method: 'POST', body: formData });
+        const donnees = await afficherMessage(reponse);
+        if (donnees.status === 'success') {
+            afficherApercuLogo(donnees.url + '?t=' + Date.now(), fichier.name);
+            champFichier.value = '';
+        }
+    } catch (error) {
+        console.error('Erreur lors du téléversement du logo :', error);
+        afficherMessageParametres('Le logo n’a pas pu être téléversé.', false);
+    } finally {
+        bouton.disabled = false;
+    }
+}
 
 //envoie la nouvelle liste de categories au serveur
 async function appliquerJeuCategories(liste, confirmation) {
@@ -127,14 +221,25 @@ async function chargerTables() {
     }
 }
 
+function afficherApercuLogo(source, nomFichier) {
+    const conteneurApercu = document.getElementById('tag_conteneur_apercu_logo');
+    const apercu = document.getElementById('tag_apercu_logo_entreprise');
+    apercu.src = source;
+    conteneurApercu.hidden = false;
+    document.getElementById('tag_nom_fichier_logo').textContent = nomFichier;
+}
+
+function afficherMessageParametres(texte, succes) {
+    const message = document.getElementById('tag_message_parametres');
+    message.textContent = succes ? '✔ ' + texte : '✘ Erreur : ' + texte;
+    message.style.color = succes ? 'green' : 'red';
+}
+
 //affiche le message retourne par le serveur
 async function afficherMessage(reponse) {
     const donnees = await reponse.json();
-    const message = document.getElementById("tag_message_parametres");
-    message.textContent = donnees.status === 'success'
-        ? '✔ ' + donnees.message
-        : '✘ Erreur : ' + donnees.message;
-    message.style.color = donnees.status === 'success' ? 'green' : 'red';
+    afficherMessageParametres(donnees.message, donnees.status === 'success');
+    return donnees;
 }
 
 
