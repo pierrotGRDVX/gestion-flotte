@@ -65,10 +65,17 @@ Pour une base existante, exécuter une fois `DB/migration_personnel.sql` dans DB
 
 *fichier routes : routes/parametres\_routes.py · classe DAO : baseDeDonneesDAO (DB/bdd\_dao.py)*
 
+Pour initialiser une base avec DB Browser, exécuter les scripts dans cet ordre :
+
+1. `DB/création base de données.sql` supprime et recrée les 15 tables, puis insère les catégories, énergies, résultats de contrôle technique et types d'intervention.
+2. `DB/DonneesBaseBDD.sql` supprime les données existantes, puis génère 10 propriétaires, 10 véhicules, 20 contrôles techniques et 120 interventions aléatoires et cohérents.
+
+**Attention : ces deux scripts sont destructifs.** Sauvegarder `DB/vehicules.db` avant de les exécuter sur une base contenant des données à conserver. Les dates sont stockées au format SQLite `AAAA-MM-JJ`.
+
 | Description | Fonction Flask | HTTP | Path | Entrée | Sortie | Fonction DAO |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Remise à zéro de la BDD | razBDD() ⚠️ la fonction s'appelle encore listeVille dans le code | GET | /razBDD | — | success / error | razBDD() |
-| Injecter des données factices (essai de la plateforme) | injecterDonneesFactices() | POST | /api/parametres/injecterDonneesFactices | — | success / error | injecterDonneesFactices() → lit et exécute DB/DonneesBaseBDD.sql (appeler razBDD() avant pour partir d'une base propre) |
+| Injecter des données aléatoires (essai de la plateforme) | injecterDonneesFactices() | POST | /api/parametres/injecterDonneesFactices | — | success / error | injecterDonneesFactices() → lit et exécute DB/DonneesBaseBDD.sql, qui remplace lui-même les données existantes |
 | Lister les tables de la BDD | listeTables() | GET | /api/parametres/listeTables | — | .json (liste des noms de tables) | listerTables() |
 | Extraire une table au format CSV | exportCSV(table) | GET | /api/parametres/exportCSV/<table> | — | fichier .csv (téléchargement, en-tête des colonnes via cur.description) | extraireCSV(nomTable) |
 | Importer des données depuis un CSV | importCSV(table) | POST | /api/parametres/importCSV/<table> | fichier .csv (multipart/form-data) | success / error | injecterCSV(nomTable, contenuCSV) → INSERT paramétrés ligne par ligne dans une transaction (commit final ou rollback). ⚠️ valider le nom de table contre la liste blanche renvoyée par listerTables() |
