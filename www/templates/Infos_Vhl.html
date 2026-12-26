@@ -18,7 +18,7 @@
             <div class="tabs is-centered is-boxed">
                 <ul>
                     <li class="is-active" data-tab="tab_identite"><a><span class="icon"><i class="fa-regular fa-id-card"></i></span><span>Carte d'identité</span></a></li>
-                    <li data-tab="tab_pleins"><a><span class="icon"><i class="fa-solid fa-gas-pump"></i></span><span>Pleins</span></a></li>
+                    <li data-tab="tab_pleins"><a><span class="icon"><i class="fa-solid fa-gas-pump"></i></span><span>Pleins et consommations</span></a></li>
                     <li data-tab="tab_interventions"><a><span class="icon"><i class="fa-solid fa-gear"></i></span><span>Interventions</span></a></li>
                     <li data-tab="tab_calculs"><a><span class="icon"><i class="fa-solid fa-chart-simple"></i></span><span>Frais annexes</span></a></li>
                 </ul>
@@ -142,59 +142,60 @@
 
             </div>
 
-            <!onglet 2 : onglet pleins et distance parcourus>
-            <div class="box">
-                <h2 class="title is-4 tag_titre_categorie">Distances parcourus:</h2>
-                <div class="fixed-grid has-4-cols">
-                    <div class="grid">
-                        <div class="cell is-col-span-2">
-                            <span class="tag is-info">Actuellement</span>
-                        </div>
-                        <div class="cell is-col-span-2">
-                            <span class="tag is-info">En moyenne</span>
-                        </div>
-                        <div class="cell">
-                            <span class="tag is-info">Cette année:</span>
-                        </div>
-                        <div class="cell">
-                            <span class="tag is-info" id="tag_km_an">km</span>
-                            <span class="tag is-info" id="tag_L_an">L</span>
-                        </div>
-                        <div class="cell">
-                            <span class="tag is-info">Par an:</span>
-                        </div>
-                        <div class="cell">
-                            <span class="tag is-info" id="tag_km_moyenne_an">km</span>
-                            <span class="tag is-info" id="tag_L_moyenne_an">L</span>
-                        </div>
-                        <div class="cell">
-                            <span class="tag is-info">Ce mois:</span>
-                        </div>
-                        <div class="cell">
-                            <span class="tag is-info" id="tag_km_mois">km</span>
-                            <span class="tag is-info" id="tag_L_mois">L</span>
-                        </div>
-                        <div class="cell">
-                            <span class="tag is-info">Par mois:</span>
-                        </div>
-                        <div class="cell">
-                            <span class="tag is-info" id="tag_km_moyenne_mois">km</span>
-                            <span class="tag is-info" id="tag_L_moyenne_mois">L</span>
-                        </div>
-                        <div class="cell">
-                            <span class="tag is-info">au total:</span>
-                        </div>
-                        <div class="cell">
-                            <span class="tag is-info" id="tag_km_mois">km</span>
-                            <span class="tag is-info" id="tag_L_mois">L</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
             <div id="tab_pleins" class="tab-content" style="display:none">
+                <div class="box" id="tag_box_distances_conso">
+                    <h2 class="title is-4 tag_titre_categorie">Distances et consommations</h2>
+                    <p class="mb-4">Suivi du véhicule sélectionné, avec l’unité adaptée à son énergie.</p>
+                    <div class="table-container">
+                        <table class="table is-striped is-fullwidth" id="tab_distances_conso">
+                            <thead>
+                                <tr>
+                                    <th>Période</th>
+                                    <th class="has-text-right">Distance parcourue</th>
+                                    <th class="has-text-right">Carburant / énergie</th>
+                                    <th class="has-text-right">Consommation aux 100 km</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Semaine en cours</th>
+                                    <td class="has-text-right" id="tag_distance_semaine">—</td>
+                                    <td class="has-text-right" id="tag_energie_semaine">—</td>
+                                    <td class="has-text-right" id="tag_consommation_semaine">—</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Mois en cours</th>
+                                    <td class="has-text-right" id="tag_distance_mois">—</td>
+                                    <td class="has-text-right" id="tag_energie_mois">—</td>
+                                    <td class="has-text-right" id="tag_consommation_mois">—</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Année en cours</th>
+                                    <td class="has-text-right" id="tag_distance_annee">—</td>
+                                    <td class="has-text-right" id="tag_energie_annee">—</td>
+                                    <td class="has-text-right" id="tag_consommation_annee">—</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Total depuis l’achat</th>
+                                    <td class="has-text-right has-text-weight-bold" id="tag_distance_totale">—</td>
+                                    <td class="has-text-right has-text-weight-bold" id="tag_energie_totale">—</td>
+                                    <td class="has-text-right has-text-weight-bold" id="tag_consommation_totale">—</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Moyenne mensuelle depuis l’achat</th>
+                                    <td class="has-text-right" id="tag_distance_moyenne">—</td>
+                                    <td class="has-text-right" id="tag_energie_moyenne">—</td>
+                                    <td class="has-text-right" id="tag_consommation_moyenne">—</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="is-size-7 mt-3" id="tag_note_conso">Les consommations sont calculées à partir des pleins et des kilométrages enregistrés. « — » indique une distance nulle ou des données insuffisantes. La moyenne mensuelle utilise la date de mise en circulation ou, à défaut, la première intervention.</p>
+                    <p class="has-text-danger" id="tag_erreur_conso" role="alert"></p>
+                </div>
                 <div class="box">
                     <h2 class="title is-4 tag_titre_categorie">Pleins du véhicule:</h2>
-                    <table class="table is-striped is-fullwidth" id="tab_pleins">
+                    <table class="table is-striped is-fullwidth" id="tab_liste_pleins">
                         <thead>
                             <tr>
                                 <th>Date</th>
@@ -207,61 +208,6 @@
                         <tbody id="tab_body_pleins">
                         </tbody>
                     </table>
-                </div>
-                <div class="box">
-                    <h2 class="title is-4 tag_titre_categorie">Distances et consommations:</h2>
-                    <div class="fixed-grid has-2-cols">
-                        <div class="grid">
-                            <div class="cell">
-                                <div class="field">
-                                    <div class="label">Distance totale (km):</div>
-                                    <input class="input" id="ipt_dist_totale" type="text" readonly>
-                                </div>
-                            </div>
-                            <div class="cell">
-                                <div class="field">
-                                    <div class="label">Litres total:</div>
-                                    <input class="input" id="ipt_litres_total" type="text" readonly>
-                                </div>
-                            </div>
-                            <div class="cell">
-                                <div class="field">
-                                    <div class="label">Distance cette année (km):</div>
-                                    <input class="input" id="ipt_dist_annee" type="text" readonly>
-                                </div>
-                            </div>
-                            <div class="cell">
-                                <div class="field">
-                                    <div class="label">Litres cette année:</div>
-                                    <input class="input" id="ipt_litres_annee" type="text" readonly>
-                                </div>
-                            </div>
-                            <div class="cell">
-                                <div class="field">
-                                    <div class="label">Distance ce mois (km):</div>
-                                    <input class="input" id="ipt_dist_mois" type="text" readonly>
-                                </div>
-                            </div>
-                            <div class="cell">
-                                <div class="field">
-                                    <div class="label">Litres ce mois:</div>
-                                    <input class="input" id="ipt_litres_mois" type="text" readonly>
-                                </div>
-                            </div>
-                            <div class="cell">
-                                <div class="field">
-                                    <div class="label">Distance moyenne / an (km):</div>
-                                    <input class="input" id="ipt_dist_moy_annee" type="text" readonly>
-                                </div>
-                            </div>
-                            <div class="cell">
-                                <div class="field">
-                                    <div class="label">Distance moyenne / mois (km):</div>
-                                    <input class="input" id="ipt_dist_moy_mois" type="text" readonly>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
                 <div class="box">
                     <h2 class="title is-4 tag_titre_categorie">Consommation en fonction du kilométrage:</h2>

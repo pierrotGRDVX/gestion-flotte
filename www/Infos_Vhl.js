@@ -42,7 +42,8 @@ fetch(`/distance/conso/${encodeURIComponent(immat)}`)
       MAJDistanceConso(data);
   })
   .catch(error => {
-      console.error("Erreur lors de la requête:", error);
+      console.error("Erreur lors du chargement des distances/consommations:", error);
+      document.getElementById('tag_erreur_conso').textContent = "Impossible de charger les distances et consommations.";
   });
 
 fetch(`/liste/intervention/${encodeURIComponent(immat)}`)
@@ -166,16 +167,35 @@ function MAJTagCT(dateCtValeur, resultatCt){
     tag.innerHTML = '<span class="icon">' + icone + '</span>' + texte;
 }
 
+function formatNombre(valeur){
+      if (valeur === null || valeur === undefined || valeur === "") return "—";
+      const nombre = Number(valeur);
+      if (!Number.isFinite(nombre)) return "—";
+      return nombre.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+    }
+
+function formatMesure(valeur, unite){
+      const nombre = formatNombre(valeur);
+      return nombre === "—" ? nombre : nombre + " " + unite;
+    }
+
 function MAJDistanceConso(d){
-      document.getElementById('ipt_dist_totale').value = d.distance_totale;
-      document.getElementById('ipt_litres_total').value = d.litres_total;
-      document.getElementById('ipt_dist_annee').value = d.distance_annee;
-      document.getElementById('ipt_litres_annee').value = d.litres_annee;
-      document.getElementById('ipt_dist_mois').value = d.distance_mois;
-      document.getElementById('ipt_litres_mois').value = d.litres_mois;
-      document.getElementById('ipt_dist_moy_annee').value = d.distance_moyenne_annee === null ? "" : Math.round(d.distance_moyenne_annee);
-      document.getElementById('ipt_dist_moy_mois').value = d.distance_moyenne_mois === null ? "" : Math.round(d.distance_moyenne_mois);
-    };
+      const uniteEnergie = d.unite_energie || "L";
+      const uniteConsommation = d.unite_consommation || uniteEnergie + "/100 km";
+      const lignes = [
+        { id: "semaine", distance: d.distance_semaine, energie: d.energie_semaine, consommation: d.consommation_semaine, uniteDistance: "km", uniteEnergie: uniteEnergie },
+        { id: "mois", distance: d.distance_mois, energie: d.energie_mois, consommation: d.consommation_mois, uniteDistance: "km", uniteEnergie: uniteEnergie },
+        { id: "annee", distance: d.distance_annee, energie: d.energie_annee, consommation: d.consommation_annee, uniteDistance: "km", uniteEnergie: uniteEnergie },
+        { id: "totale", distance: d.distance_totale, energie: d.energie_totale, consommation: d.consommation_totale, uniteDistance: "km", uniteEnergie: uniteEnergie },
+        { id: "moyenne", distance: d.distance_moyenne_achat, energie: d.energie_moyenne_achat, consommation: d.consommation_moyenne_achat, uniteDistance: "km/mois", uniteEnergie: uniteEnergie + "/mois" }
+      ];
+      lignes.forEach(function(ligne){
+        document.getElementById("tag_distance_" + ligne.id).textContent = formatMesure(ligne.distance, ligne.uniteDistance);
+        document.getElementById("tag_energie_" + ligne.id).textContent = formatMesure(ligne.energie, ligne.uniteEnergie);
+        document.getElementById("tag_consommation_" + ligne.id).textContent = formatMesure(ligne.consommation, uniteConsommation);
+      });
+      document.getElementById("tag_erreur_conso").textContent = "";
+    }
 
 function MAJInput(items){
       document.getElementById('ipt_immatriculation').value = items.immat;
